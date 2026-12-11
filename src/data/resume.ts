@@ -192,7 +192,7 @@ export const resume = {
     },
     {
       title: "Cloud & DevOps",
-      skills: ["네이버 클라우드(NCP, 실무)", "AWS(학습)", "Azure", "Docker", "GitHub Actions", "Prometheus·Grafana"],
+      skills: ["네이버 클라우드(NCP, 실무)", "AWS(학습)", "Docker", "GitHub Actions", "Prometheus·Grafana"],
     },
   ] satisfies SkillGroup[],
   credentials: [
