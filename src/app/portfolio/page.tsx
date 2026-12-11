@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Fragment, type CSSProperties } from "react";
 import { FarmscoAgentDiagram } from "@/components/portfolio/FarmscoAgentDiagram";
+import { SunwooAgentDiagram } from "@/components/portfolio/SunwooAgentDiagram";
 import { UljuInfraDiagram } from "@/components/portfolio/UljuInfraDiagram";
 import { portfolioCases, portfolioFamilies } from "@/data/portfolio";
 
@@ -111,6 +112,7 @@ export default function PortfolioPage() {
                 ) : null}
 
                 {project.diagram === "farmsco-agent" ? <FarmscoAgentDiagram /> : null}
+                {project.diagram === "sunwoo-agent" ? <SunwooAgentDiagram /> : null}
                 {project.diagram === "ulju-infra" ? <UljuInfraDiagram /> : null}
 
               {project.architecture ? (

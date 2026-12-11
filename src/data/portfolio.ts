@@ -16,7 +16,7 @@ export type PortfolioCase = {
     }[];
     links: string[];
   };
-  diagram?: "farmsco-agent" | "ulju-infra";
+  diagram?: "farmsco-agent" | "sunwoo-agent" | "ulju-infra";
   threats?: { threat: string; defense: string }[];
   cryptoFlow?: {
     title: string;
@@ -171,39 +171,7 @@ export const portfolioCases = [
     title: "선우팜 영업 AI 비서와 관리자 화면",
     lead: "약국 영업사원이 음성·채팅으로 거래처·실적·방문 일정을 묻는 AI 비서와, 관리자가 직원의 실시간 위치·하루 동선·약국 현황을 지도로 보는 관리 화면을 만든 고객 시연용 프로토타입입니다. ==AI 비서가 말하는 사람·약국으로 옆 화면의 지도와 목록이 따라 움직이고==, 약국·제품·병원·담당자 관계는 지식그래프로 따라갑니다. 거래 데이터는 모두 가상이고, 약국 305곳의 이름·주소·좌표만 공공데이터(건강보험심사평가원)입니다.",
     stack: ["FastAPI", "LangGraph", "AI Agent", "Knowledge Graph", "OpenAI Realtime(WebRTC)", "Next.js", "PostgreSQL", "OR-Tools", "MapLibre·deck.gl", "NAVER 지도", "네이버 클라우드(NCP)", "Blue/Green 무중단 배포"],
-    architecture: {
-      title: "서비스 구조",
-      zones: [
-        {
-          name: "사용자 화면",
-          note: "영업사원 · 관리자",
-          nodes: [
-            { name: "Next.js 웹", detail: "AI 비서 패널 · 관리 홈 · 현장 기록 · 약국 현황 지도" },
-            { name: "음성 대화", detail: "OpenAI Realtime(WebRTC) · 서버가 발급한 임시 키로만 연결" },
-            { name: "위치 수집", detail: "근무 중 1분에 한 점 · 모아서 전송" },
-          ],
-        },
-        {
-          name: "AI 백엔드",
-          note: "FastAPI · Blue/Green 두 벌",
-          nodes: [
-            { name: "LangGraph 에이전트", detail: "도구 약 36개 · LLM 호출 상한 · 최종 답 검사" },
-            { name: "화면 이벤트", detail: "사람·약국 ID만 담아 화면에 전달" },
-            { name: "방문 순서 최적화", detail: "OR-Tools · 이동·체류 시간과 방문 가능 시간" },
-          ],
-        },
-        {
-          name: "데이터",
-          note: "권한 범위 안에서만 조회",
-          nodes: [
-            { name: "PostgreSQL", detail: "거래·미수·일정·현장 기록(가상 데이터)" },
-            { name: "지식그래프", detail: "노드 9종 · 관계 12종 · 관계형 테이블에서 재생성" },
-            { name: "지도 타일", detail: "자체 호스팅 PMTiles · MapLibre·deck.gl 3D" },
-          ],
-        },
-      ],
-      links: ["HTTPS · 응답은 SSE 스트리밍", "도구 호출"],
-    },
+    diagram: "sunwoo-agent",
     problem:
       "영업 관리자는 '누가 지금 어디 있는지', '어느 약국이 위험한지', '오늘 무엇부터 챙길지'를 여러 화면을 오가며 맞춰 봐야 했습니다. AI 비서가 답을 글로만 주면 관리자는 다시 지도와 목록에서 그 사람·약국을 찾아야 합니다. ==AI의 답과 화면이 같은 대상을 가리키게== 하고, 매출 숫자만으로는 보이지 않는 약국·제품·병원 사이의 관계까지 답에 쓰게 하는 것이 목표였습니다.",
     pipelines: [
