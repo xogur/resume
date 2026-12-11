@@ -64,7 +64,7 @@ export const resume = {
     photo: "/profile.jpg",
     headline: "업무 AI를 만들고\n운영 인프라까지 책임집니다",
     summary:
-      "고객사(팜스코·선우팜·365MC·울주 AI센터)가 맡긴 AI·백엔드 개발과 클라우드 운영을 혼자 수행합니다. LangGraph 기반 업무 AI 에이전트와 실시간 음성 대화 AI를 만들고, 실제 직원 질문으로 답변 품질을 검증했습니다. 울주 AI센터와 365MC의 클라우드 인프라(네이버 클라우드 NCP)도 직접 설계·구축·운영하며, 사설망·권한 경계·암호화 저장·무중단 배포로 보안 요구를 맞췄습니다.",
+      "고객사(팜스코·선우팜·365MC·울주 AI센터)가 맡긴 AI·백엔드 개발과 클라우드 운영을 혼자 수행합니다. LangGraph 기반 업무 AI 에이전트와 실시간 음성 대화 AI를 만들고, 실제 직원 질문으로 답변 품질을 검증했습니다. 울주 AI센터와 365MC의 클라우드 인프라(네이버 클라우드 NCP)도 직접 설계·구축·운영하며, 사설망·권한 경계·암호화 저장·무중단 배포로 보안 요구를 맞췄고, 365MC HIS 웹은 외부 모의해킹에서 97.6% '안전' 판정을 받았습니다.",
   },
   contacts: [
     { label: "전화", value: "010-9072-1938", href: "tel:01090721938" },
@@ -84,16 +84,16 @@ export const resume = {
       detail: "음성 AI 3종·AI 작곡·비전 카운팅, 상담 584세션·영어 발화 8,917건",
     },
     {
-      value: "243건",
-      label: "운영 중 공격 탐색 탐지·차단",
-      detail: "365MC 사진 서비스 ALB 로그 51,820건 조사, 노출 0건·공격 IP 차단(2026.10)",
+      value: "97.6%",
+      label: "외부 모의해킹 '안전' 판정",
+      detail: "365MC HIS 웹, 전문기관 침투 시험 30개 항목 중 29개 양호·지적 1건 무중단 조치(2026.11)",
     },
   ] satisfies Highlight[],
   strengths: [
     "업무 AI 에이전트: LangGraph·RAG·Text-to-SQL 결합, 생성 SQL 접근 통제와 실제 질문 평가",
     "실시간 AI 백엔드: WebSocket 세션·STT Worker 수명주기, 스트리밍 TTS 첫 음성 1,019→137ms",
     "클라우드 인프라 설계·구축·운영: 네이버 클라우드(NCP) VPC·사설 서브넷·ALB·WAF·KMS, Blue/Green 무중단 배포",
-    "보안 운영: 레거시 PHP HIS 대체, KMS 암호화 저장·삭제 불가 백업, 공격 탐지·IP 차단",
+    "보안 운영: KMS 봉투 암호화·원본 암호화 금고·AI 가림 처리, 진단 지적 무중단 조치, LLM 보안 관제·IP 차단",
     "DB 정합성·성능: 예약 충돌 제어, 6개 DB 무중단 이관, 목록 SQL 0.88초→0.03~0.05초",
   ],
   experience: [
@@ -161,8 +161,8 @@ export const resume = {
       title: "365MC 레거시 HIS 재구성·무중단 배포·DB 이관",
       subtitle: "Next.js, FastAPI, 네이버 클라우드(NCP), Blue/Green, MSSQL",
       contribution: "사진 저장부터 직원 화면까지 처리하던 레거시 PHP HIS를 보안·안정성 문제로 걷어내고, 사진 저장 API(FastAPI)와 직원용 HIS 웹(Next.js)으로 재구성했습니다. 운영 DB 6개는 Azure에서 네이버 클라우드로 이관했습니다.",
-      technicalPoint: "외부 진입점은 ALB(TLS 1.2 이상)만 두고 사진 API는 인터넷 송신이 막힌 사설 서브넷에 두었습니다. 서버는 Access Key 없이 Server Role 임시 자격(AWS IAM Role 대응)으로 KMS·Object Storage(30일 삭제 불가 백업)에 접근하고, HIS·사진 API는 Blue/Green으로 전환합니다. DB 이관은 PK 없는 테이블·CDC 제약을 조합키·건수·샘플 비교 Python 검증으로 확인했습니다.",
-      impact: "사진 API의 Blue/Green 전환·롤백 중 1,982초 동안 사진 조회 940건이 모두 성공했고, HIS 블루그린 전환과 6개 운영 DB 이관도 서비스 중단 없이 진행했습니다.",
+      technicalPoint: "외부 진입점은 ALB(TLS 1.2 이상)만 두고 사진 API는 인터넷 송신이 막힌 사설 서브넷에 두었습니다. 서버는 Access Key 없이 Server Role 임시 자격(AWS IAM Role 대응)으로 KMS·Object Storage(30일 삭제 불가 백업)에 접근하고, HIS·사진 API는 Blue/Green으로 전환합니다. DB 이관은 PK 없는 테이블·CDC 제약을 조합키·건수·샘플 비교 Python 검증으로 확인했습니다. 직원 화면엔 AI 가림본만 보이고, 원본 약 61만 장은 암호화 금고로 분리했습니다.",
+      impact: "외부 전문기관 모의해킹에서 HIS 웹이 97.6% '안전' 판정(30개 항목 중 29개 양호)을 받았고, 지적 사항은 무중단 조치했습니다. Blue/Green 전환·롤백 중 1,982초 동안 사진 조회 940건이 모두 성공했고, 6개 운영 DB도 무중단 이관했습니다.",
     },
   ] satisfies ProjectItem[],
   skills: [
