@@ -19,7 +19,7 @@ export function Projects({ projects }: ProjectsProps) {
               <p>
                 {project.contribution} {project.technicalPoint}
               </p>
-              <strong>성과: {project.impact}</strong>
+              {project.impact ? <strong>성과: {project.impact}</strong> : null}
               {project.press ? (
                 <p className="project-press">
                   보도:{" "}

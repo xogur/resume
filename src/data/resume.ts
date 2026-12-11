@@ -30,7 +30,7 @@ export type ProjectItem = {
   subtitle: string;
   contribution: string;
   technicalPoint: string;
-  impact: string;
+  impact?: string;
   press?: PressLink[];
 };
 
@@ -150,23 +150,20 @@ export const resume = {
     {
       title: "울주 AI센터 AI DJ 라운지 (AI 작곡·라디오)",
       subtitle: "Spring Boot, JPA, FastAPI, LLM/TTS, Object Storage",
-      contribution: "방문객이 요청한 곡을 AI가 만들고 AI DJ가 멘트·가사 싱크와 함께 틀어 주는 체험 서비스를 개발·배포·운영합니다.",
-      technicalPoint: "곡 생성은 비관적 잠금·lease 기반 DB 작업 큐로 처리하고, 제출 결과를 모르는 유료 생성 요청은 재제출하지 않아 중복 과금을 막았습니다. 완료 콜백은 HMAC으로 검증합니다.",
-      impact: "테스트 111개를 통과한 이미지만 배포하고 준비 확인 실패 시 이전 이미지로 되돌립니다.",
+      contribution: "라운지를 카페처럼 이용하는 방문객이 원하는 노래를 AI로 직접 만들고, AI DJ가 사연과 함께 그 노래를 틀어 다른 방문객과 나누며 쉬어 가는 힐링 체험 서비스입니다.",
+      technicalPoint: "곡 생성 백엔드(Spring Boot), DJ 멘트·가사 싱크 서버(FastAPI), 라운지 화면을 개발·배포·운영합니다.",
     },
     {
       title: "울주 AI센터 방문자 카운팅·체류 분석",
       subtitle: "FastAPI, YOLOX, ByteTrack, Edge Agent, Next.js, MySQL",
-      contribution: "카메라로 입장 인원과 영역별 체류시간을 재는 시스템을 현장 미니PC 설치 파일부터 분석 서버·대시보드까지 만들어 운영합니다.",
-      technicalPoint: "미니PC가 443 포트로 먼저 연결(outbound WSS)해 공인 포트 없이 동작하고, 같은 카메라의 검출·추적은 두 기능이 한 번만 수행해 공유합니다. 원본 영상은 저장하지 않습니다.",
-      impact: "카메라 끊김 중 busy-wait를 고쳐 운영 CPU 103.5%→3.1%, 입장 기록 조회 14.6초→0.2초로 줄였습니다.",
+      contribution: "센터 카메라로 입장 인원과 공간별 체류시간을 재서 센터가 방문 규모와 공간 이용 현황을 파악할 수 있게 하는 시스템입니다.",
+      technicalPoint: "현장 미니PC 설치 파일, 사람 검출·추적 분석 서버, 운영 대시보드를 만들어 운영하며 원본 영상은 저장하지 않습니다.",
     },
     {
       title: "365MC 병원 데이터 ETL 파이프라인",
       subtitle: "Airflow, Python, Oracle, MSSQL, MySQL",
-      contribution: "Oracle·MSSQL·MySQL·Azure DB와 파일 서버에 흩어진 병원 데이터를 모아 정제해 HIS와 APPA·LAMS 화면용으로 적재합니다. 21개 DAG를 작성·운영합니다.",
-      technicalPoint: "Azure 동기화는 마지막 적재 지점 이후 행만 옮기고, 범위 밖 측정값은 결측으로 정제합니다. 적재는 스테이징 테이블을 거쳐 한 트랜잭션에서 교체하고, 0행·급감이면 교체를 건너뛰어 기존 데이터를 지킵니다.",
-      impact: "정제 데이터로 수술 후 증상 예측은 10분마다, 마취 안전·지방흡입량 등 예측과 일일 마감은 매일 적재하며, 일 단위 예측 배치 3종은 최근 한 달간 실패·재시도가 없었습니다.",
+      contribution: "365MC 곳곳(Oracle·MSSQL·MySQL·Azure DB·파일 서버)에 흩어진 데이터를 개발에 쓸 수 있도록 한곳으로 모으고, 원천 데이터를 정제해 데이터 분석가가 바로 분석할 수 있는 형태로 적재합니다.",
+      technicalPoint: "Airflow DAG 21개를 작성·운영하며, 정제한 데이터는 HIS·APPA·LAMS 화면과 예측 배치에도 쓰입니다.",
     },
     {
       title: "울주 AI센터 예약 서비스·클라우드 구축·운영",

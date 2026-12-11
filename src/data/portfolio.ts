@@ -568,7 +568,7 @@ export const portfolioCases = [
     id: "ai-dj-lounge",
     area: "AI SERVICE / ASYNC JOBS",
     title: "AI DJ 라운지: AI 작곡과 라디오",
-    lead: "울주 AI센터 1층의 체험 서비스입니다. 방문객이 원하는 곡을 요청하면 AI가 가사와 곡을 만들고, AI DJ가 멘트와 가사 싱크를 붙여 라디오처럼 틀어 줍니다. 곡 생성 백엔드(Spring)와 DJ 멘트·가사 싱크 서버(FastAPI), 화면까지 ==혼자 개발·배포·운영합니다==.",
+    lead: "울주 AI센터 라운지의 힐링 체험 서비스입니다. 카페처럼 라운지를 이용하는 방문객이 원하는 노래를 요청하면 AI가 가사와 곡을 만들고, AI DJ가 방문객의 사연과 함께 그 노래를 라디오처럼 틀어 다른 방문객과 나눕니다. 곡 생성 백엔드(Spring)와 DJ 멘트·가사 싱크 서버(FastAPI), 화면까지 ==혼자 개발·배포·운영합니다==.",
     stack: ["Spring Boot", "JPA", "FastAPI", "LLM", "TTS", "Next.js", "Object Storage", "Docker", "GitHub Actions"],
     flow: ["곡 요청", "작업 큐 등록", "가사·곡 생성", "콜백 검증·파일 저장", "DJ 멘트·가사 싱크", "라디오 재생"],
     problem:
@@ -591,7 +591,7 @@ export const portfolioCases = [
     id: "visitor-counting",
     area: "VISION AI / EDGE OPERATIONS",
     title: "방문자 카운팅·체류 분석 플랫폼",
-    lead: "울주 AI센터 카메라로 입장 인원과 영역별 체류시간을 재는 시스템입니다. 현장 미니PC의 설치 파일부터 사람 검출·추적 서버, 운영 대시보드, 배포까지 ==혼자 만들어 운영합니다==.",
+    lead: "울주 AI센터 카메라로 입장 인원과 영역별 체류시간을 재서 센터가 방문 규모와 공간 이용 현황을 파악할 수 있게 하는 시스템입니다. 현장 미니PC의 설치 파일부터 사람 검출·추적 서버, 운영 대시보드, 배포까지 ==혼자 만들어 운영합니다==.",
     stack: ["Python", "FastAPI", "YOLOX", "ByteTrack", "OpenCV", "WebSocket", "Next.js", "MySQL", "Docker", "GitHub Actions"],
     flow: ["현장 미니PC 카메라", "443 WSS 송출", "사람 검출·추적", "입장·체류 판정", "MySQL 기록", "운영 대시보드"],
     problem:
@@ -668,7 +668,7 @@ export const portfolioCases = [
     id: "batch-operations",
     area: "DATA ENGINEERING / ETL",
     title: "흩어진 병원 데이터 ETL 파이프라인",
-    lead: "Oracle·MSSQL·MySQL·Azure DB와 파일 서버에 흩어진 병원 데이터를 모아 정제하고, 의료진이 HIS와 APPA·LAMS 화면에서 쓰는 형태로 적재합니다. 21개 DAG를 혼자 작성·운영합니다.",
+    lead: "Oracle·MSSQL·MySQL·Azure DB와 파일 서버에 흩어진 365MC 데이터를 개발에 쓸 수 있도록 한곳으로 모으고, 원천 데이터를 정제해 데이터 분석가가 바로 분석할 수 있는 형태로 적재합니다. 정제한 데이터는 의료진이 보는 HIS·APPA·LAMS 화면에도 쓰입니다. 21개 DAG를 혼자 작성·운영합니다.",
     stack: ["Airflow", "Python", "Oracle", "MSSQL", "MySQL"],
     problem:
       "병원 데이터는 여러 DB와 파일 서버에 흩어져 있고, 컬럼 형식과 값의 품질도 원천마다 다릅니다. 이를 그대로 옮기면 잘못된 측정값이 집계와 예측에 섞이고, 적재가 반쯤 실패하면 화면은 오류 없이 틀린 데이터를 보여 줍니다.",
