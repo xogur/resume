@@ -245,15 +245,6 @@ export default function PortfolioPage() {
                       </ol>
                     </section>
                   ))}
-                  {project.walkthrough ? (
-                    <section>
-                      <h4>{project.walkthrough.title}</h4>
-                      <div className="portfolio-walkthrough">
-                        <ol>
-                          {project.walkthrough.steps.map((step) => <li key={step}><Marked text={step} /></li>)}
-                        </ol>                      </div>
-                    </section>
-                  ) : null}
                   {project.gallery ? (
                     <section>
                       <h4>주요 동작 화면</h4>
