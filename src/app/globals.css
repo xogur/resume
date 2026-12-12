@@ -2298,3 +2298,241 @@ a:visited {
     line-height: 1.5;
   }
 }
+
+/* 경력기술서(/career). 이력서 인쇄에 영향이 없도록 .career-* 범위에만 둔다. */
+.career-shell {
+  width: min(920px, calc(100% - 34px));
+  margin: 0 auto;
+  padding: 48px 0 72px;
+  color: var(--text);
+}
+
+.career-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px 32px;
+  padding-bottom: 18px;
+  border-bottom: 2px solid var(--text);
+}
+
+.career-kicker {
+  margin: 0 0 4px;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.career-header h1 {
+  margin: 0;
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+.career-header h1 span {
+  margin-left: 6px;
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.career-contacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.career-contacts a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.career-section {
+  padding-top: 22px;
+}
+
+.career-section h2 {
+  margin: 0 0 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+  color: var(--accent);
+  font-size: 1.1rem;
+}
+
+.career-company-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 0 0 6px;
+}
+
+.career-company-line span {
+  color: var(--muted);
+}
+
+.career-company ul,
+.career-decisions,
+.career-results,
+.career-others {
+  margin: 0;
+  padding-left: 1.1em;
+}
+
+.career-company li,
+.career-decisions li,
+.career-results li,
+.career-others li {
+  line-height: 1.6;
+}
+
+.career-project-list {
+  display: grid;
+  gap: 20px;
+}
+
+.career-project {
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.career-project:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.career-project-head h3 {
+  margin: 0;
+  font-size: 1.08rem;
+}
+
+.career-project-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.career-project-stack {
+  margin: 2px 0 0;
+  color: var(--soft);
+  font-size: 0.86rem;
+}
+
+.career-project-body {
+  display: grid;
+  gap: 6px;
+  margin: 10px 0 0;
+}
+
+.career-project-body > div {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 10px;
+}
+
+.career-project-body dt {
+  color: var(--accent);
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.career-project-body dd {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.career-decisions strong,
+.career-others strong {
+  margin-right: 4px;
+}
+
+.career-results li {
+  font-weight: 600;
+}
+
+@media (max-width: 540px) {
+  .career-project-body > div {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+@media print {
+  .career-shell {
+    width: 100%;
+    padding: 0;
+    font-size: 9.6pt;
+    line-height: 1.5;
+  }
+
+  .career-header {
+    padding-bottom: 8px;
+  }
+
+  .career-header h1 {
+    font-size: 17pt;
+  }
+
+  .career-header h1 span {
+    font-size: 10pt;
+  }
+
+  .career-contacts {
+    font-size: 8.5pt;
+  }
+
+  .career-contacts a {
+    color: #333333;
+  }
+
+  .career-section {
+    padding-top: 10px;
+  }
+
+  .career-section h2 {
+    margin-bottom: 6px;
+    padding-bottom: 3px;
+    font-size: 11pt;
+  }
+
+  .career-project-list {
+    gap: 12px;
+  }
+
+  .career-project {
+    padding-top: 8px;
+    break-inside: avoid;
+  }
+
+  .career-project-head h3 {
+    font-size: 10.5pt;
+  }
+
+  .career-project-meta,
+  .career-project-stack {
+    font-size: 8.5pt;
+  }
+
+  .career-project-body {
+    gap: 3px;
+    margin-top: 5px;
+  }
+
+  .career-project-body > div {
+    grid-template-columns: 30px minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .career-company li,
+  .career-decisions li,
+  .career-results li,
+  .career-others li,
+  .career-project-body dt,
+  .career-project-body dd {
+    line-height: 1.5;
+  }
+}

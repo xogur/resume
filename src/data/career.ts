@@ -1,0 +1,193 @@
+import { resume, type ContactLink } from "./resume";
+
+export type CareerProject = {
+  title: string;
+  client: string;
+  period: string;
+  role: string;
+  stack: string[];
+  overview: string;
+  problem: string;
+  decisions: { label: string; detail: string }[];
+  results: string[];
+};
+
+export type CareerOther = {
+  title: string;
+  summary: string;
+};
+
+const contactLabels = ["이메일", "전화", "GitHub"];
+
+export const career = {
+  name: resume.profile.name,
+  role: resume.profile.role,
+  contacts: contactLabels
+    .map((label) => resume.contacts.find((contact) => contact.label === label))
+    .filter((contact): contact is ContactLink => Boolean(contact)),
+  portfolio: {
+    label: "포트폴리오",
+    value: "resume-one-beta-12.vercel.app/portfolio",
+    href: "https://resume-one-beta-12.vercel.app/portfolio",
+  },
+  company: {
+    name: "UXROOM",
+    role: "AX 백엔드 개발자",
+    period: "2025.11 – 현재",
+    points: [
+      "고객사(팜스코·선우팜·365MC·울주 AI센터)가 외주·운영 위탁한 AI·백엔드 개발과 클라우드 운영을 프로젝트 단위로 단독 수행",
+      "업무 AI 에이전트(LangGraph·RAG·Text-to-SQL), 실시간 음성 AI, 네이버 클라우드(NCP) 인프라의 설계부터 배포·운영까지 담당",
+    ],
+  },
+  projects: [
+    {
+      title: "팜스코 영업 AI 에이전트",
+      client: "팜스코",
+      period: "2026.09 – 2026.10",
+      role: "단독 (설계·개발·평가)",
+      stack: ["Spring Boot", "LangGraph", "vLLM", "RAG(pgvector·Reranker)", "Text-to-SQL", "Knowledge Graph", "MCP"],
+      overview:
+        "영업 직원의 질문 하나로 SAP 매출 조회, 격차 계산, 기술문서 검색, 보고서 파일 생성까지 이어서 수행하는 업무 AI 에이전트",
+      problem:
+        "정형 매출 데이터와 기술문서를 한 답변의 근거로 묶어야 했음. 생성 SQL이 허용 범위를 벗어나거나 무관한 문서가 근거로 붙는 위험을 프롬프트가 아닌 서버에서 막아야 했음.",
+      decisions: [
+        {
+          label: "DB 접근 통제",
+          detail:
+            "허용된 뷰와 읽기 전용 계정에서만 조회하고, 생성 쿼리는 실행 전 구문 트리(AST)로 조회 유형·참조 범위를 검사. 권한은 모델 지시가 아닌 DB 계정으로 보장",
+        },
+        {
+          label: "컨텍스트 분리",
+          detail:
+            "루트 에이전트는 계획·할당만 맡고 매출 조회·문서 검색·지식그래프 하위 에이전트가 정리된 결과만 반환. 조회 결과가 쌓여 앞선 지시·근거를 놓치는 문제 방지",
+        },
+        {
+          label: "숫자 일관성",
+          detail:
+            "격차 분해는 계산 코드가, 차트·보고서는 앞 단계에서 검증한 근거를 재사용해 생성. 근거가 없으면 추정 대신 답변 보류. 모델은 온프레미스 GPU의 vLLM으로 서빙해 고객 데이터 외부 반출 차단",
+        },
+      ],
+      results: [
+        "팜스코 직원의 실제 질문 1,182문항 평가셋 답변이 업무 담당자 검수 기준을 충족해 승인",
+        "한 답변 안에서 SAP 매출원장(146,044행) 조회 결과와 기술문서 구절을 인용 번호로 함께 제시",
+      ],
+    },
+    {
+      title: "365MC 레거시 HIS 재구성·클라우드 보안",
+      client: "365MC",
+      period: "2026.09 – 2026.12",
+      role: "단독 (설계·구축·운영)",
+      stack: ["FastAPI", "Next.js", "네이버 클라우드(NCP)", "KMS", "Object Storage", "MSSQL", "Blue/Green"],
+      overview:
+        "환자 사진 저장과 직원 화면을 함께 처리하던 레거시 PHP HIS를 사진 API(FastAPI)와 직원용 HIS 웹(Next.js)으로 나눠 재구성하고, 운영 DB를 네이버 클라우드로 이관",
+      problem:
+        "체형 사진은 환자를 알아볼 수 있는 민감 의료정보. 버킷 노출·서버 키 유출·토큰 탈취·타 지점 조회·백업 삭제 중 하나만 일어나도 사고이므로, 사고 유형마다 막는 층을 따로 둬야 했음.",
+      decisions: [
+        {
+          label: "봉투 암호화",
+          detail:
+            "저장소 암호화만으로는 저장소 권한이 곧 열람 권한이 되므로, 사진마다 데이터 키를 만들고 KMS로 감쌈. 지점·사진 ID를 AAD로 묶어 경로를 바꾸면 복호화 실패. 서버는 Access Key 없이 Server Role 임시 자격만 사용",
+        },
+        {
+          label: "노출 최소화",
+          detail:
+            "외부 진입은 ALB만, 사진 API는 인터넷 송신을 막은 사설 서브넷에 배치. 직원 화면에는 AI가 가린 사본만 두고 원본 약 61만 장은 암호화 금고로 분리, 백업은 30일 삭제 불가 잠금 버킷에 보관",
+        },
+        {
+          label: "무중단 전환",
+          detail:
+            "ALB 타깃을 넣고 빼는 방식에서 기존 연결 4건이 끊기는 것을 확인하고, 두 서버를 상시 등록한 채 상태 확인 응답만 바꾸는 Blue/Green으로 재설계. DB 이관은 조합키·건수·샘플 비교로 '같은 행 수'와 '같은 데이터'를 따로 검증",
+        },
+      ],
+      results: [
+        "외부 전문기관 모의해킹에서 HIS 웹 보안수준 97.6% '안전'(30개 항목 중 29개 양호), 지적 사항은 서비스 중단 없이 조치",
+        "운영 전환·롤백 시험(1,982초)에서 사진 조회 940건 실패 0",
+        "운영 DB 6개를 Azure에서 무중단 이관, APM으로 찾은 병원 목록 SQL 0.88초 → 0.03~0.05초",
+      ],
+    },
+    {
+      title: "울주 AI센터 실시간 음성 AI (상담·영어회화·안내)",
+      client: "울주 AI센터",
+      period: "2026.02 – 2026.06 개발, 이후 운영",
+      role: "단독 (3개 서비스 개발·배포·운영)",
+      stack: ["Python", "FastAPI", "WebSocket", "STT·LLM·TTS", "LangGraph", "Docker"],
+      overview:
+        "상담 AI의 음성 엔진을 먼저 만들고, 같은 엔진 위에 AI 영어회화 키오스크와 안내 AI 키오스크를 올린 무인 운영 음성 AI",
+      problem:
+        "음성 대화는 모델 품질보다 세션·STT Worker·발화 상태가 실패 뒤에도 어긋나지 않는 것이 먼저. 부스에는 개발자가 없어 업데이트·재시작·오판정이 사람 손 없이 회복돼야 했음.",
+      decisions: [
+        {
+          label: "Worker 수명주기",
+          detail:
+            "STT Worker를 미리 준비해 세션에 할당하고 사용 후 정리·교체. 교체 생성을 제어해 GPU 메모리 압박을 막고, 발화 ID로 최종 발화의 중복 확정 차단",
+        },
+        {
+          label: "무인 업데이트",
+          detail:
+            "현장 PC마다 RSA-SHA256 서명 릴리스를 검증하고, 기존 서비스를 내려 VRAM 해제를 확인한 뒤 기동. 상태 확인에 실패하면 직전 버전으로 자동 롤백",
+        },
+        {
+          label: "답변과 화면 일치",
+          detail:
+            "안내 AI는 모델이 허용된 도구·항목 ID만 고르고 영상 주소·QR·경로는 서버가 시설 데이터에서 생성. 음성 합성은 상주 스레드에서 만드는 즉시 스트리밍하도록 변경",
+        },
+      ],
+      results: [
+        "2026년 7~10월 상담 부스 대화 세션 584건, 영어 부스 예약 이용 112건, 발화 인식 8,917건",
+        "안내 AI 첫 음성까지 걸리는 시간 중앙값 1,019ms → 137ms, 장애 주입 시험에서 9~27초 안에 자가 복구",
+        "따라 읽기 채점 재보정으로 통과율 아이 56%→93%·성인 59%→95%",
+      ],
+    },
+    {
+      title: "선우팜 영업 AI 비서·관리자 화면 (프로토타입)",
+      client: "선우팜",
+      period: "2026.11 – 진행 중",
+      role: "단독 (설계·개발·평가)",
+      stack: ["FastAPI", "LangGraph", "Next.js", "PostgreSQL", "Knowledge Graph", "OR-Tools"],
+      overview:
+        "약국 영업사원용 음성·채팅 AI 비서와 관리자용 위치·동선·약국 현황 화면을 갖춘 고객 시연용 프로토타입 (거래·위치 데이터는 가상)",
+      problem:
+        "관리자가 AI 답을 받은 뒤 지도와 목록에서 같은 대상을 다시 찾아야 했음. 매출 숫자로는 보이지 않는 약국·제품·병원 관계를 답에 써야 했고, 에이전트 수정이 실제 개선인지 잴 방법이 필요했음.",
+      decisions: [
+        {
+          label: "평가 하네스",
+          detail:
+            "골든셋 100문항 × 3회로 기준선을 잡고 야간에 1,143문항 × 3회로 회귀 확인. 채점 LLM Judge는 정답 라벨 보정셋(24문항 × 3회)으로 맞춘 뒤 사용하고, 개선 여부는 같은 하네스 전후 비교로만 판단",
+        },
+        {
+          label: "지식그래프",
+          detail:
+            "별도 그래프 DB 대신 PostgreSQL 노드·관계 테이블(노드 9종·관계 12종)로 두고 원본 데이터에서 재생성. 탐색은 최대 3단계·400노드로 제한하고 민감 관계는 질문자 권한 안에서만 탐색",
+        },
+        {
+          label: "AI-화면 연동",
+          detail:
+            "에이전트에 화면 조작 도구를 주지 않고 서버가 사람·약국 ID만 담은 이벤트를 전송, 화면은 자기 API로 다시 조회. AI가 숫자를 잘못 옮기거나 권한 밖 데이터를 보여 줄 여지 제거",
+        },
+      ],
+      results: [
+        "같은 하네스 전후 비교(814문항 × 2회)에서 오답률 11.1% → 6.2%, 1,221문항 표본 평가 오답률 1.8%(±1.2%p, 평가용 오픈웨이트 모델 기준)",
+        "채점 LLM Judge의 기준 라벨 대비 일치율 91.7%",
+        "프런트엔드·백엔드 Blue/Green 전환 중 0.2초 간격 736요청 모두 정상 응답",
+      ],
+    },
+  ] satisfies CareerProject[],
+  others: [
+    {
+      title: "울주 AI센터 예약 서비스·클라우드",
+      summary: "Gov 리전 VPC 설계·구축, 비관적 잠금으로 2026년 8월 예약 294건 중복 확정 0, 접속로그 누락 194,344건 재적재",
+    },
+    {
+      title: "365MC 병원 데이터 ETL",
+      summary: "Oracle·MSSQL·MySQL·Azure DB에 흩어진 데이터를 Airflow DAG 21개로 정제·적재",
+    },
+    {
+      title: "울주 AI센터 AI DJ 라운지",
+      summary: "곡 생성 DB 작업 큐(lease)·중복 과금 방지·콜백 HMAC 검증 (Spring Boot·FastAPI)",
+    },
+    {
+      title: "울주 AI센터 방문자 카운팅",
+      summary: "현장 미니PC 송출·사람 검출·추적 서버·대시보드, 운영 CPU 103.5% → 3.1%",
+    },
+  ] satisfies CareerOther[],
+};
