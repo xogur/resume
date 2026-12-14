@@ -132,7 +132,7 @@ function Timeline({ rows, title }: { rows: Seg[][]; title: string }) {
 export function FarmscoConcurrency() {
   return (
     <>
-      <p className="fad-part">⑤ 동시 요청 처리 · H200 한 장(메모리 75%)에서 50명 동시 요청</p>
+      <p className="fad-part">⑤ 동시 요청 처리 · H200 한 장(메모리 75%)에서 동시 요청 약 50건</p>
       <div className="fad-conc">
         <div className="fad-card" data-tone="client" style={{ gridArea: "user" }}>
           <span className="fad-icon fad-icon-lg"><Icon name="user" /></span>
@@ -145,7 +145,7 @@ export function FarmscoConcurrency() {
         <section className="fad-box" data-tone="spring" style={{ gridArea: "worker" }}>
           <h5>Spring Boot <small>GPU 앞단 허가</small></h5>
           <div className="fad-chips">
-            <Chip icon="lock">LLM 호출마다 허가 · 반납</Chip>
+            <Chip icon="lock">LLM 호출 허가 8 → 48</Chip>
             <Chip icon="user">직원 질문 우선 · 평가는 GPU가 빌 때</Chip>
             <Chip icon="ban">대기 상한 초과 시 처리 불가 응답</Chip>
             <Chip icon="stream">SSE로 진행 단계 전송</Chip>
@@ -157,7 +157,7 @@ export function FarmscoConcurrency() {
         <section className="fad-box" data-tone="model" style={{ gridArea: "sched" }}>
           <h5>vLLM <small>연속 배칭</small></h5>
           <div className="fad-chips">
-            <Chip icon="cpu">동시 슬롯 상향 (초기 2)</Chip>
+            <Chip icon="cpu">동시 슬롯 2 → 32</Chip>
             <Chip icon="layers">접두사 캐싱 · 공통 프롬프트 KV 공유</Chip>
             <Chip icon="chart">실행·대기·KV 지표 관측</Chip>
           </div>
@@ -195,8 +195,8 @@ export function FarmscoConcurrency() {
       <ol className="fad-steps">
         <li><b>측정</b>슬롯 2 · 3명 동시에서 실행 2·대기 1, KV 사용 최대 약 14% → 병목은 슬롯 수</li>
         <li><b>실험</b>슬롯만 4로 → 생성 실패 1건 → 원래 설정 복구</li>
-        <li><b>확보</b>모델·KV 캐시 FP8 + 접두사 캐싱 → KV 공간 확보 후 슬롯·허가 상향</li>
-        <li><b>결과</b>50명 동시 요청 부하 시험 · 요청당 평균 약 17초</li>
+        <li><b>확보</b>모델·KV 캐시 FP8 + 접두사 캐싱 → KV 공간 확보 후 슬롯 2→32 · 허가 8→48</li>
+        <li><b>결과 (납품 기준)</b>동시 요청 약 50건 · 고르게 20초 안에 처리</li>
       </ol>
     </>
   );
