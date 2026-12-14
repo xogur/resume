@@ -1076,6 +1076,148 @@
   color: #9c4f96;
 }
 
+/* 팜스코 ⑤ 동시 요청 처리 */
+.fad-box[data-tone="model"] { --box: #6b5bb5; --box-line: #d9d4ee; --box-bg: #f6f4fc; }
+
+.fad-conc {
+  display: grid;
+  grid-template-areas: "user c1 worker c2 sched c3 gpu";
+  grid-template-columns: 112px 56px minmax(0, 1fr) 56px minmax(0, 1fr) 44px 140px;
+  align-items: center;
+}
+
+.fad-timelines {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.fad-timeline {
+  padding: 12px 12px 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.fad-timeline[data-plan="call"] {
+  border-color: #d9d4ee;
+}
+
+.fad-timeline h6 {
+  margin: 0 0 6px;
+  color: var(--text);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.fad-timeline[data-plan="call"] h6 {
+  color: #6b5bb5;
+}
+
+.fad-timeline svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.fad-timeline p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 0.74rem;
+  line-height: 1.5;
+}
+
+.fcd-label,
+.fcd-tick {
+  fill: #47535d;
+  font-size: 10px;
+}
+
+.fcd-gpu {
+  font-weight: 700;
+}
+
+.fcd-axis {
+  stroke: #c9ced6;
+}
+
+.fcd-end {
+  stroke: #1c5d7a;
+  stroke-dasharray: 3 3;
+}
+
+.fcd-end-label {
+  fill: #1c5d7a;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.fad-timeline-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 10px 0 0;
+  padding: 0;
+  color: #47535d;
+  font-size: 0.72rem;
+  list-style: none;
+}
+
+.fad-timeline-legend li {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.fad-timeline-legend i {
+  width: 14px;
+  height: 9px;
+  border-radius: 2px;
+}
+
+.fad-timeline-legend i[data-kind="llm"] { background: #6b5bb5; }
+.fad-timeline-legend i[data-kind="tool"] { border: 1px solid #c46a2b; background: #fff1e6; }
+.fad-timeline-legend i[data-kind="wait"] { background: #e7eaee; }
+.fad-timeline-legend i[data-kind="idle"] { background: #f7dddd; }
+
+.fad-timeline-legend .fad-timeline-assume {
+  flex-basis: 100%;
+  color: var(--muted);
+}
+
+.fad-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fad-steps li {
+  padding: 10px 12px;
+  border: 1px solid #d9d4ee;
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--text);
+  font-size: 0.76rem;
+  line-height: 1.5;
+}
+
+.fad-steps li:last-child {
+  border-color: #6b5bb5;
+  background: #f6f4fc;
+  font-weight: 600;
+}
+
+.fad-steps b {
+  display: block;
+  margin-bottom: 3px;
+  color: #6b5bb5;
+  font-size: 0.72rem;
+}
+
 @media (max-width: 960px) {
   .fad-system {
     grid-template-areas: "user" "a1" "spring" "a4" "data" "a2" "graph" "a5" "mcp" "a3" "model";
@@ -1085,6 +1227,19 @@
   .fad-mcp {
     grid-template-areas: "spec" "m1" "server" "m2" "store";
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fad-conc {
+    grid-template-areas: "user" "c1" "worker" "c2" "sched" "c3" "gpu";
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fad-timelines {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fad-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .fad-user {
@@ -1150,6 +1305,12 @@
   .uid-svg {
     width: 860px;
     max-width: none;
+  }
+
+  .fcd-label,
+  .fcd-tick,
+  .fcd-end-label {
+    font-size: 13px;
   }
 
   .fad-graph-wide {

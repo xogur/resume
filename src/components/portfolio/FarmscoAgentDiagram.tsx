@@ -1,4 +1,5 @@
 import { AgentGraph, Arrow, Chip, Icon, type GraphLayout, type GraphText, type IconName } from "./agentDiagramParts";
+import { FarmscoConcurrency } from "./FarmscoConcurrency";
 
 const graphText: GraphText = {
   guard: { label: "범위 확인", sub: "권한·기간", kind: "control" },
@@ -375,6 +376,8 @@ export function FarmscoAgentDiagram() {
         <li><span className="fad-icon"><Icon name="chart" /></span>화면·엑셀·워드·PDF가 같은 차트 스펙 사용</li>
         <li><span className="fad-icon"><Icon name="link" /></span>파일은 만료 링크로만 · 만료되면 서버에서 삭제</li>
       </ul>
+
+      <FarmscoConcurrency />
     </figure>
   );
 }
