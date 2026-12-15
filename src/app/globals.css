@@ -262,9 +262,14 @@
   margin: 0;
 }
 
-.portfolio-gallery--portrait {
+.portfolio-gallery--portrait,
+.portfolio-gallery--pair {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 22px 18px;
+}
+
+.portfolio-gallery-wide {
+  grid-column: 1 / -1;
 }
 
 @media print {

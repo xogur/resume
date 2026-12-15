@@ -262,15 +262,15 @@ export default function PortfolioPage() {
                     <section>
                       <h4>주요 동작 화면</h4>
                       <div>
-                        <div className={project.galleryLayout === "portrait" ? "portfolio-gallery portfolio-gallery--portrait" : "portfolio-gallery"}>
+                        <div className={project.galleryLayout ? `portfolio-gallery portfolio-gallery--${project.galleryLayout}` : "portfolio-gallery"}>
                           {project.gallery.map((shot: NonNullable<PortfolioCase["gallery"]>[number]) => (
-                            <figure key={shot.src}>
+                            <figure key={shot.src} className={shot.wide ? "portfolio-gallery-wide" : undefined}>
                               <Image
                                 src={shot.src}
                                 alt={shot.alt}
                                 width={shot.width ?? 1500}
                                 height={shot.height ?? 940}
-                                sizes={project.galleryLayout === "portrait" ? "(max-width: 860px) 50vw, 380px" : "(max-width: 860px) 100vw, 760px"}
+                                sizes={project.galleryLayout && !shot.wide ? "(max-width: 860px) 50vw, 380px" : "(max-width: 860px) 100vw, 760px"}
                               />
                               <figcaption>
                                 <strong>{shot.title}</strong>
