@@ -24,10 +24,6 @@ export function Hero({ profile, contacts, highlights }: HeroProps) {
           {profile.currentPosition}, {profile.tagline}
         </p>
         <p className="hero-headline">{profile.headline}</p>
-        <p className="hero-summary">{profile.summary}</p>
-        <Link className="portfolio-entry-link" href="/portfolio">
-          프로젝트 설계·검증 자세히 보기
-        </Link>
       </div>
 
       <aside className="hero-profile" aria-label="프로필 사진과 연락처">
@@ -62,6 +58,14 @@ export function Hero({ profile, contacts, highlights }: HeroProps) {
             <p>{highlight.detail}</p>
           </article>
         ))}
+      </div>
+
+      {/* 핵심 성과를 먼저 보이고, 요약은 그 아래에서 근거를 풀어 준다. */}
+      <div className="hero-detail">
+        <p className="hero-summary">{profile.summary}</p>
+        <Link className="portfolio-entry-link" href="/portfolio">
+          프로젝트 설계·검증 자세히 보기
+        </Link>
       </div>
     </header>
   );
