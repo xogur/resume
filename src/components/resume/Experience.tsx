@@ -1,4 +1,5 @@
 import type { ExperienceItem } from "@/data/resume";
+import { Emphasis } from "@/components/Emphasis";
 import { Section } from "./Section";
 
 type ExperienceProps = {
@@ -21,7 +22,9 @@ export function Experience({ items }: ExperienceProps) {
             {item.summary ? <p className="experience-summary">{item.summary}</p> : null}
             <ul>
               {item.bullets.map((bullet) => (
-                <li key={bullet}>{bullet}</li>
+                <li key={bullet}>
+                  <Emphasis text={bullet} />
+                </li>
               ))}
             </ul>
           </article>

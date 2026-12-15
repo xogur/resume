@@ -2652,6 +2652,16 @@ a:visited {
   font-weight: 600;
 }
 
+/* 핵심 수치·문구 형광펜 표시. 인쇄에서도 배경이 나오도록 색 조정을 끈다. */
+.emphasis {
+  padding: 0 1px;
+  color: inherit;
+  font-weight: 700;
+  background: linear-gradient(transparent 52%, #ffe9a0 52%);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
 @media (max-width: 540px) {
   .career-project-body > div {
     grid-template-columns: 1fr;

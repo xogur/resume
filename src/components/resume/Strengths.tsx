@@ -1,3 +1,4 @@
+import { Emphasis } from "@/components/Emphasis";
 import { Section } from "./Section";
 
 type StrengthsProps = {
@@ -9,7 +10,9 @@ export function Strengths({ strengths }: StrengthsProps) {
     <Section title="핵심 역량">
       <ul className="strength-list">
         {strengths.map((strength) => (
-          <li key={strength}>{strength}</li>
+          <li key={strength}>
+            <Emphasis text={strength} />
+          </li>
         ))}
       </ul>
     </Section>

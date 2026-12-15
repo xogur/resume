@@ -1,4 +1,5 @@
 import type { ProjectItem } from "@/data/resume";
+import { Emphasis } from "@/components/Emphasis";
 import { Section } from "./Section";
 
 type ProjectsProps = {
@@ -19,7 +20,11 @@ export function Projects({ projects }: ProjectsProps) {
               <p>
                 {project.contribution} {project.technicalPoint}
               </p>
-              {project.impact ? <strong>성과: {project.impact}</strong> : null}
+              {project.impact ? (
+                <strong>
+                  성과: <Emphasis text={project.impact} />
+                </strong>
+              ) : null}
               {project.press ? (
                 <p className="project-press">
                   보도:{" "}

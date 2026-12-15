@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { CareerProject } from "@/components/career/CareerProject";
+import { Emphasis } from "@/components/Emphasis";
 import { career } from "@/data/career";
 
 export const metadata: Metadata = {
@@ -38,6 +39,9 @@ export default function CareerPage() {
             <span>{career.company.period}</span>
           </p>
           <ul>
+            <li>
+              <strong>주요 성과</strong> <Emphasis text={career.company.highlight} />
+            </li>
             {career.company.points.map((point) => (
               <li key={point}>{point}</li>
             ))}
@@ -59,7 +63,7 @@ export default function CareerPage() {
         <ul className="career-others">
           {career.others.map((other) => (
             <li key={other.title}>
-              <strong>{other.title}</strong> {other.summary}
+              <strong>{other.title}</strong> <Emphasis text={other.summary} />
             </li>
           ))}
         </ul>
