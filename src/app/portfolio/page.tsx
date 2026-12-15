@@ -5,7 +5,7 @@ import { Fragment, type CSSProperties } from "react";
 import { FarmscoAgentDiagram } from "@/components/portfolio/FarmscoAgentDiagram";
 import { SunwooAgentDiagram } from "@/components/portfolio/SunwooAgentDiagram";
 import { UljuInfraDiagram } from "@/components/portfolio/UljuInfraDiagram";
-import { portfolioCases, portfolioFamilies } from "@/data/portfolio";
+import { portfolioCases, portfolioFamilies, type PortfolioCase } from "@/data/portfolio";
 
 function Marked({ text }: { text: string }) {
   return text.split(/==(.+?)==/).map((part, index) => (index % 2 === 1 ? <mark className="portfolio-mark" key={index}>{part}</mark> : part));
@@ -261,16 +261,25 @@ export default function PortfolioPage() {
                   {project.gallery ? (
                     <section>
                       <h4>주요 동작 화면</h4>
-                      <div className="portfolio-gallery">
-                        {project.gallery.map((shot) => (
-                          <figure key={shot.src}>
-                            <Image src={shot.src} alt={shot.alt} width={1500} height={940} sizes="(max-width: 860px) 100vw, 760px" />
-                            <figcaption>
-                              <strong>{shot.title}</strong>
-                              <Marked text={shot.description} />
-                            </figcaption>
-                          </figure>
-                        ))}
+                      <div>
+                        <div className={project.galleryLayout === "portrait" ? "portfolio-gallery portfolio-gallery--portrait" : "portfolio-gallery"}>
+                          {project.gallery.map((shot: NonNullable<PortfolioCase["gallery"]>[number]) => (
+                            <figure key={shot.src}>
+                              <Image
+                                src={shot.src}
+                                alt={shot.alt}
+                                width={shot.width ?? 1500}
+                                height={shot.height ?? 940}
+                                sizes={project.galleryLayout === "portrait" ? "(max-width: 860px) 50vw, 380px" : "(max-width: 860px) 100vw, 760px"}
+                              />
+                              <figcaption>
+                                <strong>{shot.title}</strong>
+                                <Marked text={shot.description} />
+                              </figcaption>
+                            </figure>
+                          ))}
+                        </div>
+                        {project.galleryNote ? <p className="portfolio-gallery-note">{project.galleryNote}</p> : null}
                       </div>
                     </section>
                   ) : null}

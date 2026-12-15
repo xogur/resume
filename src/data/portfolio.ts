@@ -40,7 +40,12 @@ export type PortfolioCase = {
     title: string;
     alt: string;
     description: string;
+    width?: number;
+    height?: number;
   }[];
+  /** portrait: 세로형 키오스크 화면을 두 열로 보여준다. */
+  galleryLayout?: "portrait";
+  galleryNote?: string;
   problem: string;
   decisions: string[];
   verification: string[];
@@ -494,6 +499,17 @@ export const portfolioCases = [
     lead: "울주 AI센터 코쿤의 상시 개방 부스에서 운영하는 상담 AI(RealtimeVoiceChat)입니다. 브라우저의 음성 입력·재생부터 FastAPI WebSocket과 STT Worker 관리까지 연결했고, 이 엔진이 이후 두 서비스의 바탕이 됐습니다.",
     stack: ["Python", "FastAPI", "WebSocket", "STT", "LLM", "TTS"],
     flow: ["브라우저 발화", "WebSocket 세션", "STT Worker", "LLM·TTS", "음성 재생"],
+    gallery: [
+      {
+        src: "/realtime/counsel-live.webp",
+        title: "상담 부스 화면",
+        alt: "울주 AI 상담 키오스크에서 3D 아바타가 손짓하며 답하고, 아래 막대에 마이크와 Live 상태가 표시된 화면",
+        description: "3D 아바타가 음성으로 답하는 동안 입 모양과 손짓을 함께 움직입니다. 아래 막대에는 대화 초기화·강제 새로고침·마이크 버튼과 ==연결 상태(Live)==를 둡니다.",
+        width: 1040,
+        height: 720,
+      },
+    ],
+    galleryNote: "상담 부스 시연 영상의 한 장면입니다.",
     problem:
       "음성 대화에서는 모델의 답변 품질만으로 사용 경험을 설명할 수 없습니다. STT Worker가 준비되지 않았는데 마이크를 열거나, 같은 발화를 두 번 확정하거나, 연결이 끊긴 뒤 Worker를 붙잡고 있으면 대화가 쉽게 어긋납니다.",
     decisions: [
@@ -515,6 +531,16 @@ export const portfolioCases = [
     lead: "울주 AI센터 코쿤 부스 3곳에서 3D 아바타와 영어로 대화하는 학습 키오스크입니다. 자유대화·레벨별 수업·동화 퀴즈·발음 채점·평가 리포트와 예약 연동까지 혼자 만들고, ==현장 PC 배포와 원격 업데이트까지== 운영합니다.",
     stack: ["Python", "FastAPI", "WebSocket", "LangGraph", "Next.js", "three.js", "Docker", "WSL", "C#"],
     flow: ["예약 체크인", "한국어 음성 온보딩", "자유대화·수업·동화", "실시간 교정·발음 채점", "평가 리포트", "후속 예약"],
+    gallery: [
+      {
+        src: "/realtime/english-coach.webp",
+        title: "대화 중 실시간 코칭",
+        alt: "왼쪽에 3D 아바타, 오른쪽에 74점 교정 문장·코칭 티어·오늘의 퀘스트·이전 피드백이 표시된 영어 코치 화면",
+        description: "학습자가 말하는 동안 오른쪽 패널에 ==답변 점수와 고쳐 말할 문장==, 코칭 티어, 답변에 맞춰 생기는 오늘의 퀘스트가 쌓입니다. 대화가 끝나면 결과지를 인쇄합니다.",
+        width: 1144,
+        height: 720,
+      },
+    ],
     problem:
       "==부스에는 개발자가 없습니다.== 각 PC가 음성 인식·대화·음성 합성 모델을 자기 GPU에서 돌리기 때문에 재시작과 업데이트가 무겁고, 하나가 꼬이면 부스 전체가 멈춥니다. 학습 서비스라 채점이 틀리면 신뢰를 잃고, 아이와 성인의 작고 짧은 목소리도 놓치면 안 됩니다.",
     pipelines: [
@@ -555,6 +581,42 @@ export const portfolioCases = [
     lead: "울주 AI센터 입구의 세로형 키오스크에서 방문객의 질문을 듣고, ==음성 답변과 함께 필요한 화면을 직접 띄웁니다==. 프로그램을 물으면 가이드 영상을, 예약을 물으면 예약 QR과 코쿤 부스 현황을, 장소를 물으면 3D 평면도 길안내를 보여줍니다.",
     stack: ["Python", "FastAPI", "WebSocket", "Tool Calling", "Next.js", "three.js", "MediaPipe"],
     flow: ["얼굴 감지·인사", "말하는 사람 확인", "STT·시설명 보정", "에이전트 도구 선택", "음성 답변 + 화면 동작"],
+    galleryLayout: "portrait",
+    gallery: [
+      {
+        src: "/realtime/guide-route.webp",
+        title: "길안내",
+        alt: "안내 키오스크가 3D 평면도에 현재 위치에서 캔디로봇까지 화살표 경로를 그리고, 몇 걸음 앞으로·오른쪽 문으로·맨 안쪽 끝자리 단계를 보여주는 화면",
+        description: "\"캔디로봇은 어디 있어요?\"에 3D 평면도에서 ==현재 위치부터 목적지까지 화살표==가 흐르고, 아래에 가는 길 단계를 함께 보여줍니다.",
+        width: 1080,
+        height: 1920,
+      },
+      {
+        src: "/realtime/guide-reserve.webp",
+        title: "예약 QR",
+        alt: "AI 개인부스 예약 탭에 예약 페이지 QR과 휴대폰 로그인 단계 안내가 표시된 안내 키오스크 화면",
+        description: "\"개인부스는 어떻게 예약해요?\"에 예약 페이지 QR과 휴대폰 화면 단계 안내를 띄웁니다. 예약은 ==방문객의 휴대폰에서== 진행합니다.",
+        width: 1080,
+        height: 1920,
+      },
+      {
+        src: "/realtime/guide-status.webp",
+        title: "부스 예약 현황",
+        alt: "코쿤부스 1~4번의 오늘 시간대별 예약 가능·예약됨 칸과 지금 비어 있는 부스가 표시된 안내 키오스크 화면",
+        description: "\"지금 비어 있는 부스 있어요?\"에 오늘·내일·모레 부스별 예약 현황을 보여주고 같은 내용을 음성으로 답합니다. ==예약자는 표시하지 않습니다==.",
+        width: 1080,
+        height: 1920,
+      },
+      {
+        src: "/realtime/guide-preview.webp",
+        title: "부스 이용 영상",
+        alt: "AI 영어회화 부스의 실제 이용 화면 영상과 마이크를 누르고 주제를 고르는 단계 설명이 표시된 안내 키오스크 화면",
+        description: "\"영어회화는 어떻게 하는 거예요?\"에 해당 부스의 실제 이용 영상을 틀고, 영상에 맞춰 이용 단계를 짚어 줍니다.",
+        width: 1080,
+        height: 1920,
+      },
+    ],
+    galleryNote: "실제 키오스크 화면에 예시 질문과 답을 넣어 캡처했습니다. 예약 현황의 칸 배치는 예시 값입니다.",
     problem:
       "안내 키오스크는 말로만 답하면 부족합니다. 영상·QR·예약 현황처럼 화면이 해야 할 일이 있습니다. 개방된 입구에서는 옆 사람의 말소리가 질문으로 들어오고, 모델이 시설 정보를 지어내거나 할 수 없는 일을 약속하면 방문객은 그대로 믿습니다.",
     pipelines: [
