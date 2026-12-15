@@ -443,7 +443,7 @@ export const portfolioCases = [
     id: "his-operations",
     area: "OPERATIONS / INCIDENT RESPONSE",
     title: "365MC 사진 API·HIS 웹 운영과 장애 대응",
-    lead: "2026년 9월 운영 전환 뒤 앞의 사진 API는 혼자 운영하고, 동료가 개발한 직원용 HIS 웹은 보안 검토와 적용을 맡았습니다. 환자 사진 원본 약 61만 장, 운영 서버 6대와 원본 금고 1대입니다. 장애가 나면 로그로 원인을 찾고, 무중단으로 고친 뒤 ==같은 장애를 막는 규칙==을 남겼습니다.",
+    lead: "2026년 9월 운영 전환 뒤 앞의 사진 API는 혼자 운영하고, 동료가 개발한 직원용 HIS 웹은 보안 검토와 적용을 맡았습니다. 직원 약 200명이 진료 중 쓰는 서비스로(3주간 138개 계정 접속), 평일 하루 사진 조회는 최대 약 1.4만 건입니다. 환자 사진 원본 약 61만 장, 운영 서버 6대와 원본 금고 1대입니다. 장애가 나면 로그로 원인을 찾고, 무중단으로 고친 뒤 ==같은 장애를 막는 규칙==을 남겼습니다.",
     stack: ["FastAPI", "Next.js", "MSSQL", "Blue/Green", "Slack 알림", "systemd 타이머", "Cloud Log Analytics"],
     problem:
       "직원이 진료 중에 보는 사진 서비스라 장애는 바로 업무 중단입니다. 그런데 사진 API는 공유 DB, 다른 팀의 야간 배치, 클라우드 메타데이터·임시 키처럼 ==제가 통제하지 못하는 것==에 기대고 있습니다. 운영자가 저 혼자라 알림이 시끄러우면 진짜 장애를 놓치고, 원인을 남기지 않으면 같은 장애가 반복됩니다.",
@@ -528,7 +528,7 @@ export const portfolioCases = [
     id: "realtime-english",
     area: "REALTIME AI / EDGE OPERATIONS",
     title: "AI 영어회화 키오스크",
-    lead: "울주 AI센터 코쿤 부스 3곳에서 3D 아바타와 영어로 대화하는 학습 키오스크입니다. 자유대화·레벨별 수업·동화 퀴즈·발음 채점·평가 리포트와 예약 연동까지 혼자 만들고, ==현장 PC 배포와 원격 업데이트까지== 운영합니다.",
+    lead: "울주 AI센터 코쿤 부스 3곳에서 3D 아바타와 영어로 대화하는 학습 키오스크입니다. 자유대화·레벨별 수업·동화 퀴즈·발음 채점·평가 리포트와 예약 연동까지 혼자 만들고, ==현장 PC 배포와 원격 업데이트까지== 운영합니다. 2026년 10~11월 세 대에 서명된 업데이트를 11차례 배포했습니다.",
     stack: ["Python", "FastAPI", "WebSocket", "LangGraph", "Next.js", "three.js", "Docker", "WSL", "C#"],
     flow: ["예약 체크인", "한국어 음성 온보딩", "자유대화·수업·동화", "실시간 교정·발음 채점", "평가 리포트", "후속 예약"],
     gallery: [
@@ -689,7 +689,7 @@ export const portfolioCases = [
     id: "ulju-reservation",
     area: "BACKEND / CLOUD OPERATIONS",
     title: "울주 AI센터 예약 서비스와 클라우드 구축·운영",
-    lead: "예약 화면과 NestJS API를 만들고, 네이버 클라우드(NCP) 공공기관용(Gov) 리전에 네트워크·배포 경로를 ==직접 구축해 운영합니다==. 공공기관 안정성 점검 기준에 맞춰 백업·장애 대응 체계를 갖추고, 실제 장애를 원인부터 재발 방지까지 처리했습니다.",
+    lead: "예약 화면과 NestJS API를 만들고, 네이버 클라우드(NCP) 공공기관용(Gov) 리전에 네트워크·배포 경로를 ==직접 구축해 운영합니다==. 공공기관 안정성 점검 기준에 맞춰 백업·장애 대응 체계를 갖추고, 실제 장애를 원인부터 재발 방지까지 처리했습니다. 2026년 3~11월 웹 요청은 약 415만 건이고, 최근 300만 건 중 예약 API가 약 1.2만 건, 직원 호출이 약 4.7천 건입니다.",
     stack: ["NestJS", "Next.js", "MySQL", "네이버 클라우드(NCP) Gov", "VPC", "ALB", "WAF"],
     diagram: "ulju-infra",
     problem:
@@ -728,7 +728,7 @@ export const portfolioCases = [
     id: "batch-operations",
     area: "DATA ENGINEERING / ETL",
     title: "흩어진 병원 데이터 ETL 파이프라인",
-    lead: "Oracle·MSSQL·MySQL·Azure DB와 파일 서버에 흩어진 365MC 데이터를 개발에 쓸 수 있도록 한곳으로 모으고, 원천 데이터를 정제해 ==데이터 분석가가 바로 분석할 수 있는 형태==로 적재합니다. 21개 DAG를 혼자 작성·운영합니다.",
+    lead: "Oracle·MSSQL·MySQL·Azure DB와 파일 서버에 흩어진 365MC 데이터를 개발에 쓸 수 있도록 한곳으로 모으고, 원천 데이터를 정제해 ==데이터 분석가가 바로 분석할 수 있는 형태==로 적재합니다. DAG 23개(2026.11 기준)를 혼자 작성·운영하며, Oracle 테이블 6개(약 266만 행)를 매일 MSSQL로 동기화합니다.",
     stack: ["Airflow", "Python", "Oracle", "MSSQL", "MySQL"],
     problem:
       "데이터가 여러 DB와 파일 서버에 흩어져 있고 형식과 값의 품질도 원천마다 다릅니다. 그대로 옮기면 잘못된 값이 분석에 섞이고, 적재가 반쯤 실패하면 오류 없이 틀린 데이터가 남습니다.",

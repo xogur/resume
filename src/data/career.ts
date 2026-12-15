@@ -90,7 +90,7 @@ export const career = {
       role: "단독 (설계·구축·운영)",
       stack: ["FastAPI", "Next.js", "네이버 클라우드(NCP)", "KMS", "Object Storage", "MSSQL", "Blue/Green"],
       overview:
-        "환자 사진 저장과 직원 화면을 함께 처리하던 레거시 PHP HIS를 사진 API(FastAPI)와 직원용 HIS 웹(Next.js)으로 나눠 재구성하고, 운영 DB를 네이버 클라우드로 이관",
+        "환자 사진 저장과 직원 화면을 함께 처리하던 레거시 PHP HIS를 사진 API(FastAPI)와 직원용 HIS 웹(Next.js)으로 나눠 재구성하고, 운영 DB를 네이버 클라우드로 이관. 직원 약 200명이 쓰며 평일 하루 사진 조회 최대 약 1.4만 건",
       problem:
         "체형 사진은 환자를 알아볼 수 있는 민감 의료정보. 버킷 노출·서버 키 유출·토큰 탈취·타 지점 조회·백업 삭제 중 하나만 일어나도 사고이므로, 사고 유형마다 막는 층을 따로 둬야 했음.",
       decisions: [
@@ -140,7 +140,7 @@ export const career = {
         {
           label: "무인 업데이트",
           detail:
-            "현장 PC마다 RSA-SHA256 서명 릴리스를 검증하고, 기존 서비스를 내려 VRAM 해제를 확인한 뒤 기동. 상태 확인에 실패하면 직전 버전으로 자동 롤백",
+            "현장 PC마다 RSA-SHA256 서명 릴리스를 검증하고, 기존 서비스를 내려 VRAM 해제를 확인한 뒤 기동. 상태 확인에 실패하면 직전 버전으로 자동 롤백. 키오스크 4대에 39회 배포",
         },
         {
           label: "답변과 화면 일치",
@@ -196,11 +196,11 @@ export const career = {
   others: [
     {
       title: "울주 AI센터 예약 서비스·클라우드",
-      summary: "Gov 리전 VPC 설계·구축, 비관적 락으로 2026년 8월 예약 294건 중복 확정 0, 접속로그 누락 194,344건 재적재",
+      summary: "Gov 리전 VPC 설계·구축, 2026.03~11 웹 요청 약 415만 건, 비관적 락으로 2026년 8월 예약 294건 중복 확정 0, 접속로그 누락 194,344건 재적재",
     },
     {
       title: "365MC 병원 데이터 ETL",
-      summary: "Oracle·MSSQL·MySQL·Azure DB에 흩어진 데이터를 Airflow DAG 21개로 정제·적재",
+      summary: "Oracle·MSSQL·MySQL·Azure DB에 흩어진 데이터를 Airflow DAG 23개로 정제·적재, Oracle 테이블 6개(약 266만 행) 매일 동기화",
     },
     {
       title: "울주 AI센터 AI DJ 라운지",

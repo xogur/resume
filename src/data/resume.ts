@@ -107,8 +107,8 @@ export const resume = {
       bullets: [
         "팜스코·선우팜 AX: LangGraph 기반 업무 AI 에이전트를 만듭니다. 팜스코는 SAP 매출과 기술문서를 RAG·Text-to-SQL로 연결했고, 선우팜은 음성 영업 비서·관리자 화면 프로토타입을 만들고 있습니다(2026.11 고객 시연).",
         "NIPA 고성능컴퓨팅 지원사업(H200): 오픈웨이트 LLM 18종·43개 버전을 LoRA·QLoRA로 학습·비교하고, 합성 음성 168,692개(382시간)를 생성·검증했습니다.",
-        "울주 AI센터: 실시간 음성 AI 3종, AI DJ 라운지, 방문자 카운팅·체류 분석, 예약 서비스와 이를 받치는 네이버 클라우드 인프라를 개발·운영합니다.",
-        "365MC: 레거시 PHP HIS를 사진 저장 API(FastAPI)와 직원용 HIS 웹(Next.js)으로 재구성하고, 네이버 클라우드 인프라·Airflow ETL·지점 PC 장애 감시(Spring Boot·Prometheus·Grafana)를 운영합니다.",
+        "울주 AI센터: 실시간 음성 AI 3종, AI DJ 라운지, 방문자 카운팅·체류 분석, 예약 서비스와 네이버 클라우드 인프라를 개발·운영합니다(2026.03~11 웹 요청 약 415만 건).",
+        "365MC: 레거시 PHP HIS를 사진 저장 API(FastAPI)와 직원용 HIS 웹(Next.js)으로 재구성하고(직원 약 200명, 평일 하루 사진 조회 최대 1.4만 건), 네이버 클라우드 인프라·Airflow ETL·지점 PC 장애 감시(Spring Boot·Prometheus·Grafana)를 운영합니다.",
       ],
     },
   ] satisfies ExperienceItem[],
@@ -164,7 +164,7 @@ export const resume = {
       title: "365MC 병원 데이터 ETL 파이프라인",
       subtitle: "Airflow, Python, Oracle, MSSQL, MySQL",
       contribution: "365MC 곳곳(Oracle·MSSQL·MySQL·Azure DB·파일 서버)에 흩어진 데이터를 개발에 쓸 수 있도록 한곳으로 모으고, 원천 데이터를 정제해 데이터 분석가가 바로 분석할 수 있는 형태로 적재합니다.",
-      technicalPoint: "Airflow DAG 21개를 작성·운영하며, 정제한 데이터는 HIS·APPA·LAMS 화면과 예측 배치에도 쓰입니다.",
+      technicalPoint: "Airflow DAG 23개를 작성·운영하며, 정제한 데이터는 HIS·APPA·LAMS 화면과 예측 배치에도 쓰입니다.",
     },
     {
       title: "울주 AI센터 예약 서비스·클라우드 구축·운영",
