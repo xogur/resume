@@ -196,7 +196,7 @@ export const career = {
   others: [
     {
       title: "울주 AI센터 예약 서비스·클라우드",
-      summary: "Gov 리전 VPC 설계·구축, 비관적 잠금으로 2026년 8월 예약 294건 중복 확정 0, 접속로그 누락 194,344건 재적재",
+      summary: "Gov 리전 VPC 설계·구축, 비관적 락으로 2026년 8월 예약 294건 중복 확정 0, 접속로그 누락 194,344건 재적재",
     },
     {
       title: "365MC 병원 데이터 ETL",
@@ -204,11 +204,11 @@ export const career = {
     },
     {
       title: "울주 AI센터 AI DJ 라운지",
-      summary: "곡 생성 DB 작업 큐(lease)·중복 과금 방지·콜백 HMAC 검증 (Spring Boot·FastAPI)",
+      summary: "라운지 방문객이 원하는 노래를 AI로 만들고 AI DJ가 사연과 함께 틀어 주는 힐링 체험 서비스를 구축·운영. 곡 생성 DB 작업 큐(lease)·중복 과금 방지·콜백 HMAC 검증 (Spring Boot·FastAPI)",
     },
     {
-      title: "울주 AI센터 방문자 카운팅",
-      summary: "현장 미니PC 송출·사람 검출·추적 서버·대시보드, 운영 CPU 103.5% → 3.1%",
+      title: "울주 AI센터 방문자 카운팅·체류 분석",
+      summary: "센터가 방문 규모와 공간 이용 현황을 파악하도록 입장 인원·영역별 체류시간을 재는 시스템을 구축·운영. 현장 미니PC 송출·사람 검출·추적 서버·대시보드, 운영 CPU 103.5% → 3.1%",
     },
   ] satisfies CareerOther[],
 };

@@ -170,7 +170,7 @@ export const resume = {
       title: "울주 AI센터 예약 서비스·클라우드 구축·운영",
       subtitle: "네이버 클라우드(NCP) Gov, VPC, ALB, WAF, NestJS, Next.js",
       contribution: "울주 AI센터 네이버 클라우드 인프라와 예약 화면·API·배포 경로를 직접 구축·운영합니다.",
-      technicalPoint: "공공기관용(Gov) 리전에 VPC를 설계해 ALB·WAF만 공개 서브넷에 두고 웹·API·DB는 사설 서브넷에 배치했습니다. 운영 접속은 Bastion·SSL VPN, 외부 송신은 NAT Gateway로만 열고, 예약은 방 비관적 잠금으로 동시 요청 중 한 건만 확정합니다. 공공기관 정보시스템 안정성 점검 기준에 맞춰 백업 정책, 장애 등급·전파 절차, 점검표, 패치 관리대장을 만들었습니다.",
+      technicalPoint: "공공기관용(Gov) 리전에 VPC를 설계해 ALB·WAF만 공개 서브넷에 두고 웹·API·DB는 사설 서브넷에 배치했습니다. 운영 접속은 Bastion·SSL VPN, 외부 송신은 NAT Gateway로만 열고, 예약은 방 비관적 락으로 동시 요청 중 한 건만 확정합니다. 공공기관 정보시스템 안정성 점검 기준에 맞춰 백업 정책, 장애 등급·전파 절차, 점검표, 패치 관리대장을 만들었습니다.",
       impact: "2026년 8월 예약 294건을 동일 슬롯 중복 확정 없이 처리했습니다. 접속로그 수집 중단 장애를 Nginx 로그 형식 변경까지 추적해 누락 194,344건을 재적재·검증했습니다.",
     },
   ] satisfies ProjectItem[],
