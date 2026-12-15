@@ -163,6 +163,19 @@ export default function PortfolioPage() {
                       </dl>
                     </section>
                   ) : null}
+                  {project.incidents ? (
+                    <section>
+                      <h4>장애와 재발 방지</h4>
+                      <dl className="portfolio-threats">
+                        {project.incidents.map((item) => (
+                          <div key={item.title}>
+                            <dt>{item.title}<br /><small>{item.when}</small></dt>
+                            <dd><Marked text={item.detail} /></dd>
+                          </div>
+                        ))}
+                      </dl>
+                    </section>
+                  ) : null}
                   {project.cryptoFlow ? (
                     <section className="portfolio-case-wide">
                       <h4>{project.cryptoFlow.title}</h4>
