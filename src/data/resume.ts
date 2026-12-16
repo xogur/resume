@@ -108,7 +108,7 @@ export const resume = {
         "팜스코·선우팜 AX: LangGraph 기반 업무 AI 에이전트를 만듭니다. 팜스코는 SAP 매출과 기술문서를 RAG·Text-to-SQL로 연결했고, 선우팜은 음성 영업 비서·관리자 화면 프로토타입을 만들고 있습니다(2026.11 고객 시연).",
         "NIPA 고성능컴퓨팅 지원사업(H200): 오픈웨이트 LLM **18종·43개 버전**을 LoRA·QLoRA로 학습·비교하고, 합성 음성 **168,692개(382시간)**를 생성·검증했습니다.",
         "울주 AI센터: 실시간 음성 AI 3종, AI DJ 라운지, 방문자 카운팅·체류 분석, 예약 서비스와 네이버 클라우드 인프라를 개발·운영합니다(2026.03~11 웹 요청 **약 415만 건**).",
-        "365MC: 레거시 PHP HIS를 사진 저장 API(FastAPI)와 직원용 HIS 웹(Next.js)으로 재구성하고(직원 약 200명, 평일 하루 사진 조회 최대 1.4만 건), 네이버 클라우드 인프라·Airflow ETL·지점 PC 장애 감시(Spring Boot·Prometheus·Grafana)를 운영합니다.",
+        "365MC: 레거시 PHP HIS를 사진 API(FastAPI)와 직원용 HIS 웹(Next.js)으로 재구성하고(20개 지점 직원 약 200명, 평일 사진 조회 최대 1.4만 건), 핵심인 사진 API와 네이버 클라우드·Airflow ETL·지점 PC 장애 감시(Spring Boot·Prometheus·Grafana)를 직접 운영합니다.",
       ],
     },
   ] satisfies ExperienceItem[],
@@ -135,7 +135,7 @@ export const resume = {
       subtitle: "Python, FastAPI, WebSocket, STT/LLM/TTS, Docker",
       contribution: "상담 AI(AI 비밀상담소)의 음성 엔진을 만들고, 같은 엔진으로 AI 영어회화 키오스크(프리토킹 with AI)와 안내 AI 에이전트를 개발·배포·운영합니다.",
       technicalPoint: "공통 엔진은 STT Worker 할당·교체, 끼어들기, 중복 발화 방지를 맡고, 영어 부스는 PC별 로컬 GPU와 서명된 원격 업데이트·자동 롤백으로 무인 운영합니다.",
-      impact: "2026년 7~10월 코쿤 영어 부스 예약 이용 112건·인식 발화 **8,917건**, 상담 부스 대화 세션 **584건**을 기록했습니다. 발음 채점 통과율을 아이 **56%→93%**, 성인 **59%→95%**로 재보정했습니다.",
+      impact: "2026년 7~10월 코쿤 영어 부스 예약 이용 112건·인식 발화 **8,917건**, 상담 부스 대화 세션 **584건**을 기록했습니다. 어눌한 발음을 못 알아듣는다는 현장 피드백을 받아 채점을 재보정해 통과율을 아이 **56%→93%**, 성인 **59%→95%**로 높였습니다.",
       press: uljuPress,
     },
     {
@@ -151,8 +151,8 @@ export const resume = {
     {
       title: "울주 AI센터 AI DJ 라운지 (AI 작곡·라디오)",
       subtitle: "Spring Boot, JPA, FastAPI, LLM/TTS, Object Storage",
-      contribution: "라운지를 카페처럼 이용하는 방문객이 원하는 노래를 AI로 직접 만들고, AI DJ가 사연과 함께 그 노래를 틀어 다른 방문객과 나누며 쉬어 가는 힐링 체험 서비스입니다.",
-      technicalPoint: "곡 생성 백엔드(Spring Boot), DJ 멘트·가사 싱크 서버(FastAPI), 라운지 화면을 개발·배포·운영합니다.",
+      contribution: "라운지를 카페처럼 이용하는 방문객이 원하는 노래를 AI로 직접 만들고, AI DJ가 사연과 함께 그 노래를 틀어 다른 방문객과 나누며 쉬어 가는 힐링 체험 서비스를 직접 기획했습니다.",
+      technicalPoint: "곡 생성 백엔드(Spring Boot), DJ 멘트·가사 싱크 서버(FastAPI), 라운지 화면을 혼자 개발·배포·운영합니다.",
     },
     {
       title: "울주 AI센터 방문자 카운팅·체류 분석",

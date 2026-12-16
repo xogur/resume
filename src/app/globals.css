@@ -2180,10 +2180,15 @@ a:visited {
   line-height: 1.62;
 }
 
-.project-summary strong {
+/* 성과 문단은 굵게 칠하지 않고 형광펜 수치만 굵게 보이게 한다. */
+.project-summary .project-impact {
   color: #24303a;
-  font-weight: 700;
   line-height: 1.55;
+}
+
+.project-impact > strong {
+  margin-right: 4px;
+  font-weight: 700;
 }
 
 .project-summary .project-press {
@@ -2646,10 +2651,6 @@ a:visited {
 .career-decisions strong,
 .career-others strong {
   margin-right: 4px;
-}
-
-.career-results li {
-  font-weight: 600;
 }
 
 /* 핵심 수치·문구 형광펜 표시. 인쇄에서도 배경이 나오도록 색 조정을 끈다. */

@@ -17,14 +17,15 @@ export function Projects({ projects }: ProjectsProps) {
               <p>{project.subtitle}</p>
             </div>
             <div className="project-summary">
+              {/* 성과를 설명보다 먼저 두어 경력기술서(개요→결과→문제)와 순서를 맞춘다. */}
+              {project.impact ? (
+                <p className="project-impact">
+                  <strong>성과</strong> <Emphasis text={project.impact} />
+                </p>
+              ) : null}
               <p>
                 {project.contribution} {project.technicalPoint}
               </p>
-              {project.impact ? (
-                <strong>
-                  성과: <Emphasis text={project.impact} />
-                </strong>
-              ) : null}
               {project.press ? (
                 <p className="project-press">
                   보도:{" "}
