@@ -59,12 +59,12 @@ export const resume = {
   profile: {
     name: "권태혁",
     role: "AX Backend Developer",
-    currentPosition: "UXROOM AX 백엔드 개발자",
+    currentPosition: "UXROOM",
     tagline: "경력 1년 · 고객사 4곳",
     photo: "/profile.jpg",
-    headline: "AI 서비스를 만들고,\n클라우드 운영까지 혼자 책임지는 백엔드 개발자",
+    headline: "AI 에이전트를 만들고,\n실서비스 운영까지 혼자 책임지는 백엔드 개발자",
     summary:
-      "LangGraph 업무 AI 에이전트는 **실제 직원 질문 1,182문항 실무 검수 승인**을 받았고, 병원·공공기관의 네이버 클라우드(NCP) 인프라는 사설망·암호화 저장·무중단 배포로 직접 설계·운영합니다.",
+      "팜스코 업무 AI는 LangGraph 에이전트가 SAP 매출 데이터와 기술문서를 근거로 답하고, 365MC·울주 AI센터의 네이버 클라우드(NCP) 인프라는 사설망·암호화 저장·무중단 배포로 직접 설계·운영합니다. 울주 AI센터에서는 **음성 AI 3종·AI 작곡·비전 카운팅 5개 서비스를 혼자 개발·운영**하며 키오스크에 **39회 무인 배포**했습니다.",
   },
   contacts: [
     { label: "전화", value: "010-9072-1938", href: "tel:01090721938" },
@@ -73,21 +73,21 @@ export const resume = {
     { label: "GitHub", value: "github.com/xogur", href: "https://github.com/xogur" },
   ] satisfies ContactLink[],
   highlights: [
-    // 첫 장 10초 판단용: 제3자 검증 → 성능 전후 → 운영 범위 순. 1,182문항은 요약 문단에 둔다.
+    // 첫 장 10초 판단용: 현업 평가(AI) → 실사용 운영(HIS) → 성능 전후 순. 헤드라인 두 줄과 짝을 맞춘다.
     {
-      value: "97.6%",
-      label: "외부 모의해킹 보안수준 '안전' 판정",
-      detail: "365MC HIS(병원정보시스템) 웹, 전문기관 진단 30개 항목 중 29개 양호·지적 1건 무중단 조치(2026.11)",
+      value: "100%",
+      label: "팜스코 직원 평가 통과 (1,182문항)",
+      detail: "실제 업무 질문에 SAP 매출 데이터·기술문서 근거로 답한 업무 AI 답변을 현업 직원이 직접 평가·승인",
+    },
+    {
+      value: "20개 지점",
+      label: "HIS(Hospital Information System) 운영",
+      detail: "365MC 병원 정보 시스템, 직원 약 200명 사용·평일 사진 조회 최대 1.4만 건, 외부 모의해킹 보안수준 97.6% '안전'",
     },
     {
       value: "1,019→137ms",
       label: "음성 AI 첫 응답 약 7배 단축",
       detail: "안내 키오스크 첫 음성 중앙값, 문장을 다 만든 뒤 보내던 음성 합성을 즉시 스트리밍으로 전환",
-    },
-    {
-      value: "5개 서비스",
-      label: "AI 서비스 개발·운영",
-      detail: "음성 AI 3종·AI 작곡·비전 카운팅, 키오스크 무인 배포 39회·장애 자가 복구",
     },
   ] satisfies Highlight[],
   strengths: [
