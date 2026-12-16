@@ -34,6 +34,7 @@ export default function PortfolioPage() {
         </p>
         <p className="portfolio-stance">
           AI의 데이터 접근 범위, 동시 요청의 정합성, 배포의 복구 경로를 서버와 운영 환경에서 확인합니다.
+          장애는 증상을 우회하지 않고, 프레임워크·OS·DB 엔진의 동작까지 내려가 원인을 재현한 뒤 고칩니다.
           성과 수치는 측정한 대상과 조건을 함께 적었습니다.
         </p>
       </header>
