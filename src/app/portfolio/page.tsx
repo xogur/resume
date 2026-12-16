@@ -252,6 +252,8 @@ export default function PortfolioPage() {
                           <p>평문 사진과 평문 데이터 키는 어디에도 저장하지 않습니다. 헤더는 암호화하지 않지만 AAD로 인증 태그에 묶여 있어, 한 글자만 바뀌어도 복호화가 실패합니다.</p>
                         </div>
                       </div>
+                      <details className="portfolio-gallery-more">
+                        <summary>업로드·조회 순서 자세히 보기</summary>
                       {project.cryptoFlow.sequences.map((sequence) => (
                         <div className="portfolio-sequence" key={sequence.title}>
                           <h5>{sequence.title}</h5>
@@ -285,6 +287,7 @@ export default function PortfolioPage() {
                           </ol>
                         </div>
                       ))}
+                      </details>
                     </section>
                   ) : null}
                   {project.pipelines?.map((pipeline) => (
