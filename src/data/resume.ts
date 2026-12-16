@@ -60,11 +60,11 @@ export const resume = {
     name: "권태혁",
     role: "AX Backend Developer",
     currentPosition: "UXROOM AX 백엔드 개발자",
-    tagline: "경력 1년 · 고객사 4곳 AI·클라우드 프로젝트 단독 수행",
+    tagline: "경력 1년 · 고객사 4곳",
     photo: "/profile.jpg",
     headline: "AI 서비스를 만들고,\n클라우드 운영까지 혼자 책임지는 백엔드 개발자",
     summary:
-      "고객사 4곳(팜스코·선우팜·365MC·울주 AI센터)의 **AI·백엔드 개발과 클라우드 운영을 프로젝트별로 혼자 수행**합니다. LangGraph 업무 AI 에이전트는 **실제 직원 질문 1,182문항 실무 검수 승인**을 받았고, 병원·공공기관의 네이버 클라우드(NCP) 인프라는 사설망·암호화 저장·무중단 배포로 직접 설계·운영합니다.",
+      "LangGraph 업무 AI 에이전트는 **실제 직원 질문 1,182문항 실무 검수 승인**을 받았고, 병원·공공기관의 네이버 클라우드(NCP) 인프라는 사설망·암호화 저장·무중단 배포로 직접 설계·운영합니다.",
   },
   contacts: [
     { label: "전화", value: "010-9072-1938", href: "tel:01090721938" },
@@ -81,12 +81,12 @@ export const resume = {
     },
     {
       value: "1,019→137ms",
-      label: "음성 AI 첫 음성 약 7배 단축",
+      label: "음성 AI 첫 응답 약 7배 단축",
       detail: "안내 키오스크 첫 음성 중앙값, 문장을 다 만든 뒤 보내던 음성 합성을 즉시 스트리밍으로 전환",
     },
     {
       value: "5개 서비스",
-      label: "AI 서비스 단독 개발·운영",
+      label: "AI 서비스 개발·운영",
       detail: "음성 AI 3종·AI 작곡·비전 카운팅, 키오스크 무인 배포 39회·장애 자가 복구",
     },
   ] satisfies Highlight[],
