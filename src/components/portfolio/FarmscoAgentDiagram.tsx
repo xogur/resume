@@ -300,6 +300,8 @@ export function FarmscoAgentDiagram() {
         </ul>
       </div>
 
+      <details className="fad-more">
+        <summary>③ 서브에이전트 내부 · ④ 문서 생성 MCP 서버 자세히 보기</summary>
       <p className="fad-part">③ 서브에이전트 내부</p>
       <ol className="fad-lanes">
         {lanes.map((lane) => (
@@ -371,6 +373,7 @@ export function FarmscoAgentDiagram() {
           </ul>
         </div>
       </div>
+      </details>
       <ul className="fad-rules">
         <li><span className="fad-icon"><Icon name="lock" /></span>숫자는 근거 ID로만 채움 · 모델은 구성만 결정</li>
         <li><span className="fad-icon"><Icon name="chart" /></span>화면·엑셀·워드·PDF가 같은 차트 스펙 사용</li>

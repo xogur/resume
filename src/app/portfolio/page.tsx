@@ -12,6 +12,30 @@ function Marked({ text }: { text: string }) {
   return text.split(/==(.+?)==/).map((part, index) => (index % 2 === 1 ? <mark className="portfolio-mark" key={index}>{part}</mark> : part));
 }
 
+type GalleryShot = NonNullable<PortfolioCase["gallery"]>[number];
+
+function galleryClass(project: PortfolioCase) {
+  return project.galleryLayout ? `portfolio-gallery portfolio-gallery--${project.galleryLayout}` : "portfolio-gallery";
+}
+
+function renderShot(project: PortfolioCase, shot: GalleryShot) {
+  return (
+    <figure key={shot.src} className={shot.wide ? "portfolio-gallery-wide" : undefined}>
+      <Image
+        src={shot.src}
+        alt={shot.alt}
+        width={shot.width ?? 1500}
+        height={shot.height ?? 940}
+        sizes={project.galleryLayout && !shot.wide ? "(max-width: 860px) 50vw, 380px" : "(max-width: 860px) 100vw, 760px"}
+      />
+      <figcaption>
+        <strong>{shot.title}</strong>
+        <Marked text={shot.description} />
+      </figcaption>
+    </figure>
+  );
+}
+
 export const metadata: Metadata = {
   title: "권태혁 | 프로젝트 포트폴리오",
   description:
@@ -281,23 +305,17 @@ export default function PortfolioPage() {
                     <section>
                       <h4>주요 동작 화면</h4>
                       <div>
-                        <div className={project.galleryLayout ? `portfolio-gallery portfolio-gallery--${project.galleryLayout}` : "portfolio-gallery"}>
-                          {project.gallery.map((shot: NonNullable<PortfolioCase["gallery"]>[number]) => (
-                            <figure key={shot.src} className={shot.wide ? "portfolio-gallery-wide" : undefined}>
-                              <Image
-                                src={shot.src}
-                                alt={shot.alt}
-                                width={shot.width ?? 1500}
-                                height={shot.height ?? 940}
-                                sizes={project.galleryLayout && !shot.wide ? "(max-width: 860px) 50vw, 380px" : "(max-width: 860px) 100vw, 760px"}
-                              />
-                              <figcaption>
-                                <strong>{shot.title}</strong>
-                                <Marked text={shot.description} />
-                              </figcaption>
-                            </figure>
-                          ))}
+                        <div className={galleryClass(project)}>
+                          {project.gallery.slice(0, project.galleryVisible ?? project.gallery.length).map((shot) => renderShot(project, shot))}
                         </div>
+                        {project.galleryVisible && project.gallery.length > project.galleryVisible ? (
+                          <details className="portfolio-gallery-more">
+                            <summary>화면 {project.gallery.length - project.galleryVisible}개 더 보기</summary>
+                            <div className={galleryClass(project)}>
+                              {project.gallery.slice(project.galleryVisible).map((shot) => renderShot(project, shot))}
+                            </div>
+                          </details>
+                        ) : null}
                         {project.galleryNote ? <p className="portfolio-gallery-note">{project.galleryNote}</p> : null}
                       </div>
                     </section>

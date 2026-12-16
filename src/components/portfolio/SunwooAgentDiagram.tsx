@@ -261,6 +261,8 @@ export function SunwooAgentDiagram() {
         </ul>
       </div>
 
+      <details className="fad-more">
+        <summary>③ 주요 도구 내부 · ④ 화면이 따라오는 구조 자세히 보기</summary>
       <p className="fad-part">③ 주요 도구 내부</p>
       <ol className="fad-lanes">
         {lanes.map((lane) => (
@@ -328,6 +330,7 @@ export function SunwooAgentDiagram() {
           </ul>
         </div>
       </div>
+      </details>
       <ul className="fad-rules">
         <li><span className="fad-icon"><Icon name="lock" /></span>AI는 화면에 숫자를 쓰지 않음 · 화면이 자기 API로 다시 읽음</li>
         <li><span className="fad-icon"><Icon name="shield" /></span>매출·구매 관계는 질문한 사람의 권한 범위 안에서만</li>

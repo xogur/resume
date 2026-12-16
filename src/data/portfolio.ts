@@ -35,6 +35,8 @@ export type PortfolioCase = {
     lead: string;
     steps: { badge: string; title: string; detail: string }[];
   }[];
+  /** 처음에 보여 줄 화면 수. 나머지는 '화면 더 보기'로 접는다. */
+  galleryVisible?: number;
   gallery?: {
     src: string;
     title: string;
@@ -67,9 +69,9 @@ export type PortfolioFamily = {
 // 첫 화면 대표 사례: 이력서 첫 화면 카드와 같은 수치, 각 사례로 이동
 export const portfolioHighlights = [
   { value: "1,182문항 100%", label: "팜스코 직원 평가 통과", note: "SAP 매출·기술문서 근거 업무 AI", href: "#farmsco-ai" },
-  { value: "20개 지점", label: "HIS 운영·장애 재발 방지", note: "직원 약 200명 · 모의해킹 97.6% '안전'", href: "#his-operations" },
+  { value: "20개 지점", label: "HIS(병원 정보 시스템) 구축·운영", note: "직원 약 200명 · 모의해킹 97.6% '안전'", href: "#his-cloud" },
   { value: "1,019→137ms", label: "음성 AI 첫 응답", note: "스레드별 CUDA 초기화 원인 재현", href: "#realtime-guide" },
-  { value: "10건→1건", label: "동시 예약 중복 확정", note: "DB 읽기 스냅샷 원인 수정·배포", href: "#ulju-reservation" },
+  { value: "100명→1건", label: "동시 예약해도 1건만 확정", note: "같은 방·시간 동시 요청의 중복 예약 차단", href: "#ulju-reservation" },
 ];
 
 export const portfolioFamilies = [
@@ -89,6 +91,7 @@ export const portfolioFamilies = [
 export const portfolioCases = [
   {
     id: "farmsco-ai",
+    galleryVisible: 2,
     area: "AI AGENT / DATA ACCESS",
     title: "팜스코 영업 AI 에이전트",
     lead: "직원의 질문 하나로 SAP 매출 조회, 격차 계산, 기술문서 검색, 차트, 보고서와 파일 생성까지 이어서 수행하는 Spring Boot AI 에이전트입니다. AI 모델은 온프레미스 GPU 서버에 vLLM으로 직접 띄웠습니다. 루트 에이전트가 작업을 나눠 하위 에이전트에 맡기고 정리된 결과만 받아 답을 만들며, ==실행 범위와 답변에 붙는 근거는 서버가 통제합니다==.",
@@ -593,6 +596,7 @@ export const portfolioCases = [
   },
   {
     id: "sunwoo-ai",
+    galleryVisible: 2,
     area: "AI AGENT / KNOWLEDGE GRAPH / FIELD OPS",
     title: "선우팜 영업 AI 비서와 관리자 화면",
     lead: "약국 영업사원이 음성·채팅으로 거래처·실적·방문 일정을 묻는 AI 비서와, 관리자가 직원의 실시간 위치·하루 동선·약국 현황을 지도로 보는 관리 화면을 만든 고객 시연용 프로토타입입니다. ==AI 비서가 말하는 사람·약국으로 옆 화면의 지도와 목록이 따라 움직이고==, 약국·제품·병원·담당자 관계는 지식그래프로 따라갑니다. 거래 데이터는 모두 가상이고, 약국 305곳의 이름·주소·좌표만 공공데이터(건강보험심사평가원)입니다.",

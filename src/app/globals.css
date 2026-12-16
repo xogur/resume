@@ -89,6 +89,41 @@
   word-break: keep-all;
 }
 
+.fad-more,
+.portfolio-gallery-more {
+  margin-top: 26px;
+}
+
+.fad-more > summary,
+.portfolio-gallery-more > summary {
+  width: fit-content;
+  padding: 9px 14px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--accent);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.fad-more > summary:hover,
+.fad-more > summary:focus-visible,
+.portfolio-gallery-more > summary:hover,
+.portfolio-gallery-more > summary:focus-visible {
+  background: var(--accent-soft);
+}
+
+.fad-more[open] > summary,
+.portfolio-gallery-more[open] > summary {
+  margin-bottom: 4px;
+}
+
+@media print {
+  .fad-more > summary,
+  .portfolio-gallery-more > summary {
+    display: none;
+  }
+}
+
 .portfolio-intro .portfolio-owner + h1 {
   margin-top: 14px;
 }
