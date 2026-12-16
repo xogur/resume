@@ -17,6 +17,9 @@ export const metadata: Metadata = {
     "AI 에이전트·실시간 AI, 클라우드 인프라(네이버 클라우드 NCP), 병원 데이터·보안, 예약 동시성, 운영 안정성의 문제·설계 선택·검증 결과를 정리한 포트폴리오입니다.",
 };
 
+const mainCases = portfolioCases.filter((project: PortfolioCase) => !project.compact);
+const compactCases = portfolioCases.filter((project: PortfolioCase) => project.compact);
+
 export default function PortfolioPage() {
   return (
     <main className="page-shell portfolio-shell">
@@ -38,7 +41,7 @@ export default function PortfolioPage() {
       <nav className="portfolio-nav" aria-label="프로젝트 목차">
         <h2>프로젝트 바로가기</h2>
         <ol>
-          {portfolioCases.map((project) => (
+          {[...mainCases, ...compactCases].map((project) => (
             <li key={project.id}>
               <a href={`#${project.id}`}>{project.title}</a>
             </li>
@@ -66,7 +69,7 @@ export default function PortfolioPage() {
 
       <section className="portfolio-work" aria-labelledby="portfolio-work-title">
         <h2 id="portfolio-work-title">프로젝트별 문제·선택·검증</h2>
-        {portfolioCases.map((project) => {
+        {mainCases.map((project) => {
           const family = portfolioFamilies.find((item) => item.members[0].caseId === project.id);
           return (
             <Fragment key={project.id}>
@@ -307,6 +310,41 @@ export default function PortfolioPage() {
           );
         })}
       </section>
+
+      {compactCases.length > 0 ? (
+        <section className="portfolio-others" aria-labelledby="portfolio-others-title">
+          <h2 id="portfolio-others-title">그 밖의 프로젝트</h2>
+          <div className="portfolio-others-grid">
+            {compactCases.map((project) => {
+              const shot: NonNullable<PortfolioCase["gallery"]>[number] | undefined = project.gallery?.[0];
+              return (
+                <article className="portfolio-compact" id={project.id} key={project.id} aria-labelledby={`${project.id}-title`}>
+                  {shot ? (
+                    <Image
+                      src={shot.src}
+                      alt={shot.alt}
+                      width={shot.width ?? 1500}
+                      height={shot.height ?? 940}
+                      sizes="(max-width: 860px) 100vw, 480px"
+                    />
+                  ) : null}
+                  <h3 id={`${project.id}-title`}>{project.title}</h3>
+                  <p className="portfolio-compact-lead"><Marked text={project.lead} /></p>
+                  <p className="portfolio-tags">{project.stack.join(", ")}</p>
+                  <h4>설계</h4>
+                  <ul>
+                    {project.decisions.map((decision) => <li key={decision}><Marked text={decision} /></li>)}
+                  </ul>
+                  <h4>결과</h4>
+                  <ul>
+                    {project.verification.map((result) => <li key={result}><Marked text={result} /></li>)}
+                  </ul>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      ) : null}
 
       <footer className="portfolio-footer">
         <p>프로젝트를 더 자세히 이야기할 때는 구현 선택뿐 아니라 실패 경로와 측정 조건까지 함께 설명하겠습니다.</p>
