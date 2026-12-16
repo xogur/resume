@@ -134,7 +134,7 @@ export default function PortfolioPage() {
                     {family.members.map((member, memberIndex) => (
                       <li key={member.caseId}>
                         <a href={`#${member.caseId}`}>
-                          <span>{memberIndex === 0 ? "공통 엔진" : "파생"}</span>
+                          <span>{member.badge ?? (memberIndex === 0 ? "공통 엔진" : "파생")}</span>
                           <strong>{member.name}</strong>
                           {member.role}
                         </a>

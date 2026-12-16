@@ -62,19 +62,29 @@ export type PortfolioFamily = {
   id: string;
   title: string;
   lead: string;
-  members: { caseId: string; name: string; role: string }[];
+  /** badge: 묶음 안에서의 역할 표시(없으면 첫 사례 '공통 엔진', 나머지 '파생'). */
+  members: { caseId: string; name: string; role: string; badge?: string }[];
   press?: PressLink[];
 };
 
 // 첫 화면 대표 사례: 이력서 첫 화면 카드와 같은 수치, 각 사례로 이동
 export const portfolioHighlights = [
   { value: "1,182문항 100%", label: "팜스코 직원 평가 통과", note: "SAP 매출·기술문서 근거 업무 AI", href: "#farmsco-ai" },
-  { value: "20개 지점", label: "HIS(병원 정보 시스템) 구축·운영", note: "직원 약 200명 · 모의해킹 97.6% '안전'", href: "#his-cloud" },
+  { value: "20개 지점", label: "HIS(병원 정보 시스템) 구축·운영", note: "직원 약 200명 · 모의해킹 97.6% '안전'", href: "#his-family" },
   { value: "1,019→137ms", label: "음성 AI 첫 응답", note: "스레드별 CUDA 초기화 원인 재현", href: "#realtime-guide" },
   { value: "100명→1건", label: "동시 예약해도 1건만 확정", note: "같은 방·시간 동시 요청의 중복 예약 차단", href: "#ulju-reservation" },
 ];
 
-export const portfolioFamilies = [
+export const portfolioFamilies: PortfolioFamily[] = [
+  {
+    id: "his-family",
+    title: "365MC HIS · 병원 정보 시스템",
+    lead: "사진 저장부터 직원 화면까지 처리하던 레거시 PHP HIS(Hospital Information System)를 보안·안정성 문제로 걷어내고, 환자 사진 API(FastAPI)와 직원용 HIS 웹(Next.js)으로 다시 만든 ==하나의 서비스==입니다. 20개 지점 직원 약 200명이 진료 중에 씁니다. 체형 사진이 민감한 의료정보라 보안 설계와 구축을 먼저, 2026년 9월 전환 뒤의 운영과 장애 대응을 이어서 설명합니다.",
+    members: [
+      { caseId: "his-cloud", badge: "구축", name: "보안 설계와 무중단 배포", role: "봉투 암호화·원본 금고·Blue/Green·실시간 보안 관제" },
+      { caseId: "his-operations", badge: "운영", name: "운영과 장애 대응", role: "장애 8건의 원인·복구·재발 방지 규칙" },
+    ],
+  },
   {
     id: "realtime-family",
     title: "실시간 음성 AI 제품군",
@@ -86,7 +96,7 @@ export const portfolioFamilies = [
     ],
     press: uljuPress,
   },
-] satisfies PortfolioFamily[];
+];
 
 export const portfolioCases = [
   {
@@ -186,8 +196,8 @@ export const portfolioCases = [
   {
     id: "his-cloud",
     area: "CLOUD SECURITY / SENSITIVE DATA",
-    title: "365MC 환자 사진 저장·조회 API",
-    lead: "사진 저장부터 직원 화면까지 처리하던 레거시 PHP HIS(Hospital Information System, 병원 정보 시스템)를 보안·안정성 문제로 걷어내고, 시술 전후 환자 사진을 저장·조회하는 중앙 사진 API(FastAPI)와 직원용 HIS 웹(Next.js)으로 재구성했습니다. 둘 다 네이버 클라우드(NCP) 인프라에서 설계·구축·운영합니다. 네트워크, 암호화, 키, 권한, 백업이 서로 다른 사고를 막도록 층을 나눴고, Blue/Green 무중단 배포와 실시간 보안 모니터링으로 운영합니다. 외부 전문기관 모의해킹에서 HIS 웹은 ==보안수준 97.6%, '안전' 판정==을 받았습니다.",
+    title: "365MC HIS 구축: 환자 사진 보안 설계와 무중단 배포",
+    lead: "시술 전후 환자 사진을 저장·조회하는 중앙 사진 API와 직원용 HIS 웹을 네이버 클라우드(NCP)에 설계·구축했습니다. 네트워크, 암호화, 키, 권한, 백업이 서로 다른 사고를 막도록 층을 나눴고, Blue/Green 무중단 배포와 실시간 보안 모니터링을 갖췄습니다. 외부 전문기관 모의해킹에서 HIS 웹은 ==보안수준 97.6%, '안전' 판정==을 받았습니다.",
     stack: ["FastAPI", "Next.js", "네이버 클라우드(NCP)", "KMS", "Object Storage", "MSSQL", "Blue/Green 무중단 배포", "보안 모니터링", "LLM 보안 관제", "AI 비식별"],
     architecture: {
       title: "사진 보관 구조",
@@ -361,8 +371,8 @@ export const portfolioCases = [
   {
     id: "his-operations",
     area: "OPERATIONS / INCIDENT RESPONSE",
-    title: "365MC 사진 API·HIS 웹 운영과 장애 대응",
-    lead: "2026년 9월 운영 전환 뒤 앞의 사진 API와 직원용 HIS 웹을 운영합니다. HIS 웹은 화면을 프런트엔드 동료가 맡고, 기능·보안·인프라는 제가 맡았습니다. 20개 지점 직원 약 200명이 진료 중 쓰는 서비스로(3주간 138개 계정 접속), 평일 하루 사진 조회는 최대 약 1.4만 건입니다. 환자 사진 원본 약 61만 장, 운영 서버 6대와 원본 금고 1대입니다. 장애가 나면 로그로 원인을 찾고, 무중단으로 고친 뒤 ==같은 장애를 막는 규칙==을 남겼습니다.",
+    title: "365MC HIS 운영: 장애 대응과 재발 방지",
+    lead: "2026년 9월 운영 전환 뒤 앞의 사진 API와 직원용 HIS 웹을 운영합니다. HIS 웹은 화면을 프런트엔드 동료가 맡고, 기능·보안·인프라는 제가 맡았습니다. 3주간 138개 계정이 접속했고, 평일 하루 사진 조회는 최대 약 1.4만 건입니다. 환자 사진 원본 약 61만 장, 운영 서버 6대와 원본 금고 1대입니다. 장애가 나면 로그로 원인을 찾고, 무중단으로 고친 뒤 ==같은 장애를 막는 규칙==을 남겼습니다.",
     stack: ["FastAPI", "Next.js", "MSSQL", "Blue/Green", "Slack 알림", "systemd 타이머", "Cloud Log Analytics"],
     problem:
       "직원이 진료 중에 보는 사진 서비스라 장애는 바로 업무 중단입니다. 그런데 사진 API는 공유 DB, 다른 팀의 야간 배치, 클라우드 메타데이터·임시 키처럼 제가 통제하지 못하는 것에 기대고 있습니다. 운영자가 저 혼자라 알림이 시끄러우면 진짜 장애를 놓치고, 원인을 남기지 않으면 같은 장애가 반복됩니다.",
