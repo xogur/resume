@@ -2025,8 +2025,8 @@ a:visited {
 
 .hero-role {
   margin: 10px 0 0;
-  color: var(--muted);
-  font-size: 1.05rem;
+  color: #303943;
+  font-size: 1.1rem;
   font-weight: 600;
 }
 

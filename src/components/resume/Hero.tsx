@@ -22,7 +22,7 @@ export function Hero({ profile, contacts, highlights }: HeroProps) {
       <div className="hero-copy">
         <h1>{profile.name}</h1>
         <p className="hero-role">
-          {profile.currentPosition}, {profile.tagline}
+          {profile.currentPosition} · {profile.tagline}
         </p>
         <p className="hero-headline">{profile.headline}</p>
       </div>
