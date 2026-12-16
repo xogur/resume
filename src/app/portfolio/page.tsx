@@ -5,7 +5,8 @@ import { Fragment, type CSSProperties } from "react";
 import { FarmscoAgentDiagram } from "@/components/portfolio/FarmscoAgentDiagram";
 import { SunwooAgentDiagram } from "@/components/portfolio/SunwooAgentDiagram";
 import { UljuInfraDiagram } from "@/components/portfolio/UljuInfraDiagram";
-import { portfolioCases, portfolioFamilies, type PortfolioCase } from "@/data/portfolio";
+import { portfolioCases, portfolioFamilies, portfolioHighlights, type PortfolioCase } from "@/data/portfolio";
+import { resume } from "@/data/resume";
 
 function Marked({ text }: { text: string }) {
   return text.split(/==(.+?)==/).map((part, index) => (index % 2 === 1 ? <mark className="portfolio-mark" key={index}>{part}</mark> : part));
@@ -27,6 +28,9 @@ export default function PortfolioPage() {
         <Link className="portfolio-back" href="/">
           이력서로 돌아가기
         </Link>
+        <p className="portfolio-owner">
+          {resume.profile.name} · 백엔드 개발자 · {resume.profile.currentPosition}
+        </p>
         <h1>기능 뒤에 있는 판단을 보여드립니다.</h1>
         <p className="portfolio-lead">
           저는 업무 AI 에이전트, 실시간 음성·비전 AI 서비스, 병원 데이터 파이프라인을 만들고, 울주 AI센터와 365MC의 클라우드 인프라를 구축·운영합니다.
@@ -37,6 +41,17 @@ export default function PortfolioPage() {
           장애는 증상을 우회하지 않고, 프레임워크·OS·DB 엔진의 동작까지 내려가 원인을 재현한 뒤 고칩니다.
           성과 수치는 측정한 대상과 조건을 함께 적었습니다.
         </p>
+        <ul className="portfolio-highlights" aria-label="대표 사례">
+          {portfolioHighlights.map((item) => (
+            <li key={item.href}>
+              <a href={item.href}>
+                <strong>{item.value}</strong>
+                <span>{item.label}</span>
+                <small>{item.note}</small>
+              </a>
+            </li>
+          ))}
+        </ul>
       </header>
 
       <nav className="portfolio-nav" aria-label="프로젝트 목차">
