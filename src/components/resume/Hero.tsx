@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Emphasis } from "@/components/Emphasis";
 import type { ContactLink, Highlight } from "@/data/resume";
 
 type HeroProps = {
@@ -62,7 +63,9 @@ export function Hero({ profile, contacts, highlights }: HeroProps) {
 
       {/* 핵심 성과를 먼저 보이고, 요약은 그 아래에서 근거를 풀어 준다. */}
       <div className="hero-detail">
-        <p className="hero-summary">{profile.summary}</p>
+        <p className="hero-summary">
+          <Emphasis text={profile.summary} />
+        </p>
         <Link className="portfolio-entry-link" href="/portfolio">
           프로젝트 설계·검증 자세히 보기
         </Link>
